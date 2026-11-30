@@ -1,6 +1,12 @@
 # Helezon Dergisi — web sitesi
 
-Helezon edebiyat, kültür ve sanat dergisinin yeni sitesi. Canlı: https://helezon.vercel.app
+Helezon edebiyat, kültür ve sanat dergisinin yeni sitesi. Önizleme: https://helezon.vercel.app
+
+Asıl canlı site hâlâ https://helezondergisi.com (WordPress; bu repo değil). Aynı içerik iki yerde
+indekslenmesin diye `helezon.vercel.app` arama dışındadır: `vercel.json` bu hosta
+`X-Robots-Tag: noindex, follow` verir, `robots.txt` site haritası duyurmaz (`_build/build.js`, `KOPYA`).
+Alan adı bu siteye taşınacağı gün `_build/build.js`'teki `SITE` değeri `https://helezondergisi.com`
+yapılır; noindex yalnız vercel.app hostuna bağlı olduğu için taşınmaz.
 
 Tamamen statik bir sitedir: tek bir `index.html` (7 dilli ana sayfa) ve Helezon
 uygulamasından (https://helezon.arxdigitalsevice.com, tek kaynak) üretilen yazı, yazar, tür ve
