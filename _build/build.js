@@ -10,6 +10,13 @@ const ROOT = path.resolve(__dirname, '..');
 const RAW = process.env.HELEZON_RAW || path.join(__dirname, 'raw');
 const SITE = 'https://helezon.vercel.app';
 const ORIGIN = 'https://helezondergisi.com/';
+/* SITE bir *.vercel.app kopyasıysa (asıl site WordPress'teki helezondergisi.com) arama dışında kalır:
+   vercel.json bu hosta "X-Robots-Tag: noindex, follow" verir, robots.txt site haritası duyurmaz.
+   Taşınma günü SITE = 'https://helezondergisi.com' olunca ikisi de kendiliğinden kalkar. */
+const KOPYA = /\.vercel\.app$/.test(new URL(SITE).hostname);
+const SITE_NAME = 'Helezon Dergisi';
+const PUBLISHER = { '@type': 'Organization', name: SITE_NAME, url: ORIGIN };
+const PERIODICAL = { '@type': 'Periodical', name: SITE_NAME, issn: '2995-0953', url: ORIGIN };
 
 const posts = JSON.parse(fs.readFileSync(path.join(RAW, 'all-posts.json'), 'utf8'));
 const catsRaw = JSON.parse(fs.readFileSync(path.join(RAW, 'categories.json'), 'utf8'));
@@ -25,6 +32,11 @@ const decode = s => String(s || '')
   .replace(/&([a-z]+);/gi, (m, k) => ENT[k] !== undefined ? ENT[k] : m);
 const stripTags = s => decode(String(s || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* meta description: arama sonucunda kesilmesin diye ~158 karakterde, kelime sınırında */
+const kisalt = (s, n = 158) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const cut = s.slice(0, n - 1); const i = cut.lastIndexOf(' '); return (i > 80 ? cut.slice(0, i) : cut).replace(/[\s,;:.–—-]+$/, '') + '…'; };
+const jsonLd = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+/* yayın tarihleri UTC (kaynak-uygulama.js: WordPress'in date alanı = date_gmt) */
+const isoUtc = d => /(?:Z|[+-]\d\d:\d\d)$/.test(d) ? d : d + '+00:00';
 const trLower = s => s.toLocaleLowerCase('tr');
 const trUpper = s => s.toLocaleUpperCase('tr');
 const capWord = w => { if (!w) return w; const first = [...w][0]; return trUpper(first) + trLower(w.slice(first.length)); };
@@ -268,20 +280,25 @@ const FOOTER = `
 <script src="/assets/site.js" defer></script>
 <script src="/assets/extras.js" defer></script>`;
 
-function page({ title, desc, body, canonical, image, bodyClass = '', extraHead = '' }){
+function page({ title, desc, body, canonical, image, bodyClass = '', extraHead = '', ogType = 'website', published = null }){
+  const d = kisalt(desc);
   return `<!DOCTYPE html>
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} — Helezon Dergisi</title>
-<meta name="description" content="${esc(desc || '')}">
+<title>${esc(title)} — ${SITE_NAME}</title>
+<meta name="description" content="${esc(d)}">
 <link rel="canonical" href="${SITE}${canonical}">
+<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc || '')}">
-<meta property="og:type" content="article">
+<meta property="og:description" content="${esc(d)}">
+<meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${SITE}${canonical}">
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+${published ? `<meta property="article:published_time" content="${esc(published)}">` : ''}
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#0e0d0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0d0b'/%3E%3Cpath d='M32 32m-2 0a2 2 0 1 0 4 0a4 4 0 1 1 -8 0a6 6 0 1 0 12 0a8 8 0 1 1 -16 0a10 10 0 1 0 20 0a12 12 0 1 1 -24 0a14 14 0 1 0 28 0a16 16 0 1 1 -32 0a18 18 0 1 0 36 0' fill='none' stroke='%23f7f3ec' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,7 +326,7 @@ function pieceCard(a){
   return `<a class="pcard" href="${a.url}">${a.img ? `<div class="frame"><img src="${esc(a.img)}" alt="" loading="lazy"></div>` : '<div class="frame frame-empty"></div>'}<div class="pcard-body"><span class="tag">${esc(GENRE_NAME[a.genre] || a.genre)}</span><h3>${esc(a.title)}</h3><span class="by">${esc(a.author)}</span></div></a>`;
 }
 function coverTile(is){
-  const inner = is.cover ? `<img src="${esc(is.cover)}" alt="" loading="lazy" draggable="false">` : `<div class="cover-typo"><span class="wm">Helezon</span><span class="big">${String(is.n).padStart(2,'0')}</span></div>`;
+  const inner = is.cover ? `<img src="${esc(is.cover)}" alt="${SITE_NAME} Sayı ${is.n} kapağı" loading="lazy" draggable="false">` : `<div class="cover-typo"><span class="wm">Helezon</span><span class="big">${String(is.n).padStart(2,'0')}</span></div>`;
   return `<a class="cover${is.cover ? '' : ' typo'}" data-year="${is.y}" href="${is.url}" aria-label="Sayı ${is.n}">${inner}<div class="bottom"><div class="no">${String(is.n).padStart(2,'0')}</div><div class="season"><span data-i18n="l.issue">Sayı</span> ${is.n}<br>${esc(is.label)}</div></div></a>`;
 }
 
@@ -327,7 +344,8 @@ articles.forEach((a, i) => {
   const author = authorByKey[a.authorKey];
   const others = author.pieces.filter(p => p !== a).slice(0, 6);
   const same = is.pieces.filter(p => p !== a && !p.isEditorial).slice(0, 8);
-  const desc = a.excerpt || `${a.title} — ${a.author}. Helezon Dergisi, Sayı ${a.n}.`;
+  /* açıklama: yazar, tür ve sayı başta (yazar adıyla yapılan aramalar için), ardından özet */
+  const desc = `${a.author} · ${GENRE_NAME[a.genre] || a.genre} · ${SITE_NAME} Sayı ${a.n} (${is.label}).${a.excerpt ? ' ' + a.excerpt : ` ${a.title}.`}`;
   const body = `
 <article class="art">
   <header class="art-head wrap">
@@ -337,7 +355,7 @@ articles.forEach((a, i) => {
       <p class="art-by"><a href="${a.authorUrl}">${esc(a.author)}</a>${a.interview ? ' <small data-i18n="l.interview">Röportaj</small>' : ''}${a.foreign ? ' <small data-i18n="l.foreign">Çeviri</small>' : ''}</p>
       <p class="art-date">${esc(fmtDate(a.date))}</p>
     </div>
-    ${a.img ? `<div class="art-figure"><div class="frame"><img src="${esc(a.img)}" alt="" fetchpriority="high"></div></div>` : ''}
+    ${a.img ? `<div class="art-figure"><div class="frame"><img src="${esc(a.img)}" alt="${esc(a.title + ' — ' + a.author)}" fetchpriority="high"></div></div>` : ''}
   </header>
   <div class="art-body wrap${a.isPoem ? ' poem' : ''}" lang="tr">
 ${a.content}
@@ -358,8 +376,14 @@ ${a.content}
     ${same.length ? `<section class="related"><h2 class="sec-title"><span data-i18n="l.sameIssue">Aynı sayıdan</span> <a class="all" href="${is.url}"><span data-i18n="l.issue">Sayı</span> ${a.n} →</a></h2><div class="pgrid">${same.slice(0,4).map(pieceCard).join('')}</div></section>` : ''}
   </footer>
 </article>`;
-  const ld = { '@context':'https://schema.org', '@type': a.isPoem ? 'Poem' : 'Article', headline: a.title, author: { '@type':'Person', name: a.author }, datePublished: a.date, image: a.img || undefined, publisher: { '@type':'Organization', name:'Helezon Dergisi' }, isPartOf: { '@type':'PublicationIssue', issueNumber: a.n, name: `Helezon Sayı ${a.n}` }, mainEntityOfPage: SITE + a.url };
-  write(`yazi/${a.slug}/index.html`, page({ title: `${a.title} — ${a.author}`, desc, body, canonical: a.url, image: a.img, bodyClass: 'page-art', extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }));
+  /* "Poem" schema.org'da tür değil: şiir de Article, türü genre'da. İmzasız (Helezon) yazıda yazar derginin kendisi. */
+  const published = isoUtc(a.date);
+  const ld = { '@context':'https://schema.org', '@type':'Article', headline: a.title, genre: a.genres.map(g => GENRE_NAME[g] || g), inLanguage: 'tr',
+    author: a.author === 'Helezon' ? PUBLISHER : { '@type':'Person', name: a.author, url: SITE + a.authorUrl },
+    datePublished: published, image: a.img || undefined, publisher: PUBLISHER,
+    isPartOf: { '@type':'PublicationIssue', issueNumber: String(a.n), name: `${SITE_NAME} Sayı ${a.n} · ${is.label}`, url: SITE + is.url, isPartOf: PERIODICAL },
+    url: SITE + a.url, mainEntityOfPage: SITE + a.url };
+  write(`yazi/${a.slug}/index.html`, page({ title: `${a.title} — ${a.author}`, desc, body, canonical: a.url, image: a.img, bodyClass: 'page-art', ogType: 'article', published, extraHead: jsonLd(ld) }));
   urls.push({ loc: a.url, lastmod: a.date.slice(0,10) });
 });
 
@@ -377,7 +401,11 @@ authors.forEach(au => {
 <section class="wrap list-sec">
   ${years.map(y => `<h2 class="year">${y}</h2><ul class="toc">${byYear[y].map(p => pieceRow(p, { showAuthor: false })).join('')}</ul>`).join('')}
 </section>`;
-  write(`yazar/${au.slug}/index.html`, page({ title: au.name, desc: `${au.name} — Helezon Dergisi'ndeki ${au.pieces.length} yazısı.`, body, canonical: au.url, bodyClass: 'page-list' }));
+  const ilk = au.pieces[au.pieces.length-1].date.slice(0,4), son = au.pieces[0].date.slice(0,4);
+  /* ProfilePage + Person; görev (rol) yalnız künyede/uygulamada kayıtlıysa. Biyografi yok: uydurulmaz, uygulamaya girilince eklenir. */
+  const ld = { '@context':'https://schema.org', '@type':'ProfilePage', name: `${au.name} — ${SITE_NAME}`, url: SITE + au.url, inLanguage: 'tr',
+    mainEntity: au.name === 'Helezon' ? PUBLISHER : Object.assign({ '@type':'Person', name: au.name, url: SITE + au.url }, au.role ? { jobTitle: au.role, affiliation: PUBLISHER } : {}) };
+  write(`yazar/${au.slug}/index.html`, page({ title: `${au.name} — Yazıları`, desc: `${au.name}${au.role ? ` (${au.role})` : ''}: ${SITE_NAME}'nde ${ilk === son ? `${ilk} yılında` : `${ilk}–${son} arasında`} yayımlanan ${au.pieces.length} yazı · ${genresOf}.`, body, canonical: au.url, bodyClass: 'page-list', ogType: 'profile', extraHead: jsonLd(ld) }));
   urls.push({ loc: au.url });
 });
 
@@ -422,7 +450,11 @@ ${lead.length ? `<section class="wrap"><div class="pgrid">${lead.map(pieceCard).
 <section class="wrap list-sec">
   ${groupKeys.map(k => `<h2 class="year">${esc(GENRE_NAME[k] || k)}</h2><ul class="toc">${groups[k].map(p => pieceRow(p, { showIssue: false })).join('')}</ul>`).join('')}
 </section>`;
-  write(`sayi/${is.n}/index.html`, page({ title: `Sayı ${is.n} · ${is.label}`, desc: `Helezon Dergisi ${is.n}. sayı, ${is.label}. ${is.pieces.length} yazı.`, body, canonical: is.url, image: is.cover, bodyClass: 'page-issue' }));
+  const imzalar = [...new Set(is.pieces.filter(p => !p.isEditorial && p.author !== 'Helezon').map(p => p.author))];
+  const ld = { '@context':'https://schema.org', '@type':'PublicationIssue', issueNumber: String(is.n), name: `${SITE_NAME} Sayı ${is.n} · ${is.label}`, url: SITE + is.url, inLanguage: 'tr',
+    datePublished: is.pieces.map(p => p.date).sort()[0].slice(0,10), image: is.cover || undefined, isPartOf: PERIODICAL, publisher: PUBLISHER,
+    hasPart: is.pieces.map(p => ({ '@type':'Article', headline: p.title, url: SITE + p.url })) };
+  write(`sayi/${is.n}/index.html`, page({ title: `Sayı ${is.n} · ${is.label}`, desc: `${SITE_NAME} ${is.n}. sayı, ${is.label}: ${is.pieces.length} yazı.${imzalar.length ? ' ' + imzalar.slice(0, 6).join(', ') + (imzalar.length > 6 ? ' ve diğerleri.' : '.') : ''}`, body, canonical: is.url, image: is.cover, bodyClass: 'page-issue', extraHead: jsonLd(ld) }));
   urls.push({ loc: is.url });
 });
 
@@ -520,7 +552,10 @@ write('data/issues.json', JSON.stringify(issueList.map(is => ({ n: is.n, y: is.y
 
 /* ---------------- sitemap, robots, home data ---------------- */
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n${urls.map(u => `<url><loc>${SITE}${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+/* Kopyada (KOPYA) Allow kalır ki botlar sayfaları açıp noindex başlığını görsün; site haritası duyurulmaz. */
+write('robots.txt', KOPYA
+  ? `# ${new URL(SITE).hostname}, ${ORIGIN} sitesinin kopyasıdır ve arama dışındadır (X-Robots-Tag: noindex).\nUser-agent: *\nAllow: /\n`
+  : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 /* data for the home page: latest issue pieces + covers + author links */
 const latest = issueList[0];
 write('data/home.json', JSON.stringify({
