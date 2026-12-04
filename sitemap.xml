@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://helezon.vercel.app/</loc></url>
+<url><loc>https://helezon.vercel.app/yazi/insan-nereye-aittir/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/avdet/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/yasli-aktorun-son-arzusu/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/ben-memlekette-neyi-ozledim/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/sen-bana-agac-ben-sana-sarmasik/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/yanki/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/karmasik/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/anestezi/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/ihlal/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/mahlaslarin-ardindaki-oykuler/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/yurutenler/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://helezon.vercel.app/yazi/zamanin-helezonu/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://helezon.vercel.app/yazi/berf/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://helezon.vercel.app/yazi/yazmak-ya-da-yazmamak/</loc><lastmod>2026-11-01</lastmod></url>
 <url><loc>https://helezon.vercel.app/yazi/wehmut/</loc><lastmod>2026-11-01</lastmod></url>
@@ -795,10 +807,10 @@
 <url><loc>https://helezon.vercel.app/yazi/turkcenin-sinonim-sozlugu-meselesi/</loc><lastmod>2021-10-31</lastmod></url>
 <url><loc>https://helezon.vercel.app/yazi/p55-olume-lacivert-damlat/</loc><lastmod>2021-08-21</lastmod></url>
 <url><loc>https://helezon.vercel.app/yazar/sehersaglam/</loc></url>
+<url><loc>https://helezon.vercel.app/yazar/admin/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/hizirilyasoglu/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/tahsinikelam/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/doganyucel/</loc></url>
-<url><loc>https://helezon.vercel.app/yazar/admin/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/ademyagmur/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/durduozan/</loc></url>
 <url><loc>https://helezon.vercel.app/yazar/emreozan/</loc></url>
@@ -986,8 +998,8 @@
 <url><loc>https://helezon.vercel.app/tur/ceviri/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/biyografi/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/makale/</loc></url>
-<url><loc>https://helezon.vercel.app/tur/gezi/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/hatira/</loc></url>
+<url><loc>https://helezon.vercel.app/tur/gezi/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/editorden/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/ebru/</loc></url>
 <url><loc>https://helezon.vercel.app/tur/kaligrafi/</loc></url>
