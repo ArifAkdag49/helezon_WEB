@@ -20,8 +20,8 @@ sayı sayfaları. Uygulama `/api/disa/site` adresinden herkese açık bir dışa
 | `assets/site.css`, `assets/site.js` | Arşiv sayfalarının ortak stil ve davranışı (7 dilli arayüz, arama) |
 | `assets/extras.css`, `assets/extras.js` | Nostaljik eklentiler: gaz lambası, ayraç, çay bardağı, daktilo, atmosfer, kaset, lügat, alıntı kartı, mektup, takvim yaprağı, radyo, fiş kataloğu, sahaf rafı, zaman helezonu, tefrika, hatıra defteri |
 | `assets/audio/` | Radyo kayıtları (edge-tts ile seslendirilmiş) ve `radio.json`, `youtube.json` |
-| `yazi/`, `yazar/`, `tur/`, `sayi/`, `arsiv/`, `yazilar/`, `yazarlar/`, `tefrika/`, `hatira-defteri/`, `ayraclar/` | Üretilen sayfalar (elle düzenleme; `_build/build.js` yeniden yazar) |
-| `data/` | `pieces.json` (arama ve radyo için yazı dizini), `issues.json`, `hatira.json` (onaylı hatıra defteri notları) |
+| `yazi/`, `yazar/`, `tur/`, `sayi/`, `arsiv/`, `yazilar/`, `yazarlar/`, `duyduk/`, `uygulama/`, `hatira-defteri/`, `ayraclar/` | Üretilen sayfalar (elle düzenleme; `_build/build.js` yeniden yazar). Tefrika gizli (`TEFRIKA_ACIK`, `/tefrika/` ana sayfaya yönlenir) |
+| `data/` | `pieces.json` (arama ve radyo için yazı dizini), `issues.json`, `hatira.json` (onaylı hatıra defteri notları), `dize.json` (uygulamanın günün dizesi; takvim yaprağı) |
 | `_build/` | Derleme betikleri. `kaynak-uygulama.js` uygulama dışa aktarımını indirip `build.js`'i çalıştırır; `arsiv-eslemesi.json` ve `arsiv-govde.json` WordPress dönemindeki adresleri ve işaretlemeyi korur. `_build/raw/`, `_build/raw-uygulama/` git dışında |
 
 ## İçerik nasıl güncellenir
