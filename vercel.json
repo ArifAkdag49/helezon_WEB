@@ -3,8 +3,30 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "helezon.vercel.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "helezon.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tefrika",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tefrika/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

@@ -15,6 +15,10 @@ const ORIGIN = 'https://helezondergisi.com/';
    Taşınma günü SITE = 'https://helezondergisi.com' olunca ikisi de kendiliğinden kalkar. */
 const KOPYA = /\.vercel\.app$/.test(new URL(SITE).hostname);
 const SITE_NAME = 'Helezon Dergisi';
+/* Helezon uygulaması (tek kaynak): hesap isteyen bölümler (kütüphane, takip, Plus, Genç, gönderim) orada. */
+const APP = 'https://helezon.arxdigitalsevice.com';
+/* Tefrika okura gizli (uygulamada da: TEFRIKA_ACIK). Açmak için true; sayfa ve menü bağlantısı geri gelir. */
+const TEFRIKA_ACIK = false;
 const PUBLISHER = { '@type': 'Organization', name: SITE_NAME, url: ORIGIN };
 const PERIODICAL = { '@type': 'Periodical', name: SITE_NAME, issn: '2995-0953', url: ORIGIN };
 
@@ -242,8 +246,9 @@ const NAV = `
     <li><a href="/yazilar/" data-i18n="nav.pieces">Yazılar</a></li>
     <li><a href="/yazarlar/" data-i18n="nav.authors">Yazarlar</a></li>
     <li><a href="/arsiv/" data-i18n="nav.archive">Arşiv</a></li>
-    <li><a href="/tefrika/" data-i18n="nav.tefrika">Tefrika</a></li>
+    ${TEFRIKA_ACIK ? '<li><a href="/tefrika/" data-i18n="nav.tefrika">Tefrika</a></li>\n    ' : ''}<li><a href="/duyduk/" data-i18n="nav.duyduk">Helezon’da Duyduk</a></li>
     <li><a href="/hatira-defteri/" data-i18n="nav.guestbook">Hatıra Defteri</a></li>
+    <li><a href="/uygulama/" data-i18n="nav.app">Uygulama</a></li>
     <li><a href="/#about" data-i18n="nav.about">Hakkında</a></li>
   </ul>
   <div class="langs" id="menuLangs"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="ar">AR</button><button data-lang="es">ES</button><button data-lang="ru">RU</button></div>
@@ -263,8 +268,9 @@ const FOOTER = `
         <li><a href="/yazilar/" data-i18n="nav.pieces">Yazılar</a></li>
         <li><a href="/yazarlar/" data-i18n="nav.authors">Yazarlar</a></li>
         <li><a href="/arsiv/" data-i18n="nav.archive">Arşiv</a></li>
-        <li><a href="/tefrika/" data-i18n="nav.tefrika">Tefrika</a></li>
+        ${TEFRIKA_ACIK ? '<li><a href="/tefrika/" data-i18n="nav.tefrika">Tefrika</a></li>\n        ' : ''}<li><a href="/duyduk/" data-i18n="nav.duyduk">Helezon’da Duyduk</a></li>
         <li><a href="/hatira-defteri/" data-i18n="nav.guestbook">Hatıra Defteri</a></li>
+        <li><a href="/uygulama/" data-i18n="nav.app">Uygulama</a></li>
         <li><a href="/ayraclar/" data-i18n="nav.bookmarks">Ayraçlarım</a></li>
         <li><a href="mailto:helezoniletisim@gmail.com" data-i18n="footer.contact">İletişim</a></li>
         <li style="margin-top:12px"><a class="mail" href="mailto:helezoniletisim@gmail.com">helezoniletisim@gmail.com</a></li></ul></div>
@@ -333,7 +339,7 @@ function coverTile(is){
 /* ---------------- write helpers ---------------- */
 function write(rel, html){ const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
 function rmDir(rel){ const f = path.join(ROOT, rel); if (fs.existsSync(f)) fs.rmSync(f, { recursive: true, force: true }); }
-['yazi','yazar','tur','sayi','arsiv','yazilar','yazarlar','tefrika','hatira-defteri','ayraclar'].forEach(rmDir); { const keep = path.join(ROOT, 'data', 'hatira.json'); const saved = fs.existsSync(keep) ? fs.readFileSync(keep, 'utf8') : null; rmDir('data'); if (saved){ fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true }); fs.writeFileSync(keep, saved); } }
+['yazi','yazar','tur','sayi','arsiv','yazilar','yazarlar','tefrika','hatira-defteri','ayraclar','duyduk','uygulama'].forEach(rmDir); { const saved = ['hatira.json', 'dize.json'].map(f => [path.join(ROOT, 'data', f)]).map(([f]) => [f, fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null]); rmDir('data'); for (const [f, c] of saved) if (c){ fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, c); } }
 
 /* ---------------- article pages ---------------- */
 const urls = [];
@@ -517,7 +523,7 @@ ${years.map(y => `<section class="wrap list-sec"><h2 class="year">${y}</h2><div 
 
 /* ---------------- extras: issues data, tefrika, guestbook, bookmarks ---------------- */
 write('data/issues.json', JSON.stringify(issueList.map(is => ({ n: is.n, y: is.y, m: is.m, label: is.label, url: is.url, cover: is.cover, count: is.pieces.length }))));
-{
+if (TEFRIKA_ACIK) {
   const stories = articles.filter(a => a.genre === 'hikaye' && !a.foreign).map(a => ({ a, len: stripTags(a.content).length })).sort((x, y) => y.len - x.len).slice(0, 3).map(x => x.a);
   const parts = [];
   stories.forEach((s, si) => { const ps = s.content.split(/(?=<p)/).filter(x => x.trim()); const per = Math.max(6, Math.ceil(ps.length / Math.min(7, Math.max(3, Math.round(ps.length / 12))))); for (let i = 0; i < ps.length; i += per) parts.push({ si, title: s.title, author: s.author, url: s.url, html: ps.slice(i, i + per).join('') }); });
@@ -548,6 +554,71 @@ write('data/issues.json', JSON.stringify(issueList.map(is => ({ n: is.n, y: is.y
 <section class="hero-sm wrap"><p class="eyebrow" data-x="bookmarks">Ayraçlarım</p><h1 class="big" data-x="bookmarks">Ayraçlarım</h1><p class="lead" data-x="noMarks">Henüz ayraç yok. Bir yazıdaki kurdeleye dokun.</p></section>
 <section class="wrap list-sec"><ul class="toc" id="marksList"></ul></section>`;
   write('ayraclar/index.html', page({ title: 'Ayraçlarım', desc: 'Kaydettiğiniz Helezon yazıları.', body, canonical: '/ayraclar/', bodyClass: 'page-list page-marks' }));
+}
+
+/* ---------------- Helezon'da Duyduk (uygulamada yayımlanan haberler) ---------------- */
+{
+  const f = path.join(RAW, 'haberler.json');
+  const haberler = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
+  const KAT = { yeni_kitap: 'Yeni kitaplar', odul: 'Ödüller', festival: 'Festivaller', soylesi: 'Söyleşiler', edebiyat_dunyasi: 'Edebiyat dünyasından' };
+  const DOG = { unverified: 'Doğrulanmadı', corroborated: 'Birden çok kaynakta', verified: 'Editör doğruladı' };
+  const gun = d => d ? new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' }) : '';
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+  const dis = u => /^https?:\/\//i.test(u) ? u : '#';
+  const kart = h => {
+    const [ana, ...diger] = h.baglantilar || [];
+    const tarih = h.kaynakTarihi || h.yayin;
+    const kaynakSay = new Set((h.baglantilar || []).map(l => l.kaynak)).size;
+    return `<article class="haber" data-kat="${esc(h.kategori)}">
+  <p class="haber-ust"><span class="kat">${esc(KAT[h.kategori] || h.kategori)}</span>${tarih ? `<time datetime="${esc(tarih)}">${esc(gun(tarih))}</time>` : ''}</p>
+  <h2>${esc(h.baslik)}</h2>
+  ${h.ozet ? `<p class="ozet">${esc(h.ozet)}</p>` : ''}
+  <p class="haber-alt">${ana ? `<a href="${esc(dis(ana.url))}" target="_blank" rel="noopener noreferrer nofollow">Kaynak: ${esc(ana.kaynak)} →</a>` : ''}<span>✓ ${esc(DOG[h.dogrulama] || DOG.unverified)}${kaynakSay > 1 ? ` · ${kaynakSay} kaynak` : ''}</span>${h.ozetYapay ? '<span>Özet yapay zekâ desteğiyle hazırlandı</span>' : ''}</p>
+  ${diger.length ? `<details><summary>Aynı haber ${diger.length} kaynakta daha</summary><ul>${diger.map(l => `<li><a href="${esc(dis(l.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(l.kaynak)}</a> · ${esc(host(l.url))}${l.tarih ? ' · ' + esc(gun(l.tarih)) : ''}</li>`).join('')}</ul></details>` : ''}
+</article>`;
+  };
+  const katlar = Object.keys(KAT).filter(k => haberler.some(h => h.kategori === k));
+  const body = `
+<section class="hero-sm wrap">
+  <p class="eyebrow">Edebiyat haberleri</p>
+  <h1 class="big" data-i18n="nav.duyduk">Helezon’da Duyduk</h1>
+  <p class="lead">Edebiyat dünyasından kısa haberler. Her haberin kaynağı ve kaynaktaki yayın tarihi altında yazar; yayın kurulu kaynağı açıp doğrulamadan hiçbir haber buraya düşmez.</p>
+  ${katlar.length > 1 ? `<p class="genre-links haber-kat"><a href="#" data-kat="" aria-current="true">Hepsi<small>${haberler.length}</small></a>${katlar.map(k => `<a href="#" data-kat="${k}">${esc(KAT[k])}<small>${haberler.filter(h => h.kategori === k).length}</small></a>`).join('')}</p>` : ''}
+</section>
+<section class="wrap list-sec haberler" id="haberler">
+  ${haberler.length ? haberler.map(kart).join('\n') : '<p class="lead">Henüz yayımlanmış haber yok. Yeni haberler yayın kurulunun onayından sonra burada.</p>'}
+  <p class="more-wrap"><a class="btn ink" href="${APP}/duyduk">Uygulamada bütün haberler →</a></p>
+</section>`;
+  write('duyduk/index.html', page({ title: 'Helezon’da Duyduk', desc: 'Edebiyat dünyasından kısa, kaynaklı haberler: yeni kitaplar, ödüller, festivaller ve söyleşiler.', body, canonical: '/duyduk/', bodyClass: 'page-list page-duyduk' }));
+  urls.push({ loc: '/duyduk/' });
+}
+
+/* ---------------- Uygulama: hesapla açılan bölümler ---------------- */
+{
+  const ozellikler = [
+    ['Kütüphane ve ayraçlar', 'Ayraçların, okuma listelerin ve altını çizdiğin satırlar her cihazında aynı yerde.', '/kutuphane'],
+    ['Yazar takibi', 'Sevdiğin yazarı takip et; yeni yazısı yayımlanınca haberin olsun.', '/yazarlar'],
+    ['Her sabah günün dizesi', 'Sabah 07.00’de telefonuna bir dize gelir; dokununca şiirin o satırı açılır.', '/bildirimler'],
+    ['Okuma izi ve Yılım', 'Okuma serin, rozetlerin ve yıl sonunda paylaşabileceğin “Yılım” kartların.', '/yilim'],
+    ['Eserin altında mektuplar', 'Yazara mektup yaz; yazar izin verirse mektubun eserin altında yayımlanır.', '/kesfet'],
+    ['Helezon Genç', 'Genç kalemler için gönderim, atölye ve editörden not.', '/genc'],
+    ['Eser gönder', 'Yazar kodunla eserini gönder, editör değerlendirmesini adım adım izle.', '/gonder'],
+    ['Okur kulübü', 'Ayın kitabı ve okur buluşmaları.', '/kulup'],
+    ['Helezon Plus', 'Bütün arşiv sesli, sayılar çevrim dışı; dergiye destek.', '/plus'],
+    ['Rastgele bir eser', 'Arşivden sana bir eser seçsin.', '/rastgele'],
+  ];
+  const body = `
+<section class="hero-sm wrap">
+  <p class="eyebrow" data-i18n="nav.app">Uygulama</p>
+  <h1 class="big">Helezon uygulaması</h1>
+  <p class="lead">Bu sitedeki her yazı, sayı, radyo kaydı ve hatıra notu uygulamadan gelir; okumak iki yerde de aynı. Hesap isteyen bölümler uygulamada. Telefonda tarayıcının menüsünden “Ana ekrana ekle” ile uygulama gibi kullanabilirsin.</p>
+  <p><a class="btn ink" href="${APP}/">Uygulamayı aç →</a></p>
+</section>
+<section class="wrap list-sec">
+  <ul class="app-grid">${ozellikler.map(([t, d, u]) => `<li><a href="${APP}${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>
+</section>`;
+  write('uygulama/index.html', page({ title: 'Uygulama', desc: 'Helezon uygulaması: kütüphane, yazar takibi, günün dizesi, Helezon Genç, eser gönderimi ve Helezon Plus.', body, canonical: '/uygulama/', bodyClass: 'page-list page-app' }));
+  urls.push({ loc: '/uygulama/' });
 }
 
 /* ---------------- sitemap, robots, home data ---------------- */

@@ -7,7 +7,8 @@
    Env:  HELEZON_API  (varsayılan https://helezon.arxdigitalsevice.com)
 
    Yazdıkları: _build/raw-uygulama/{all-posts,categories,users,issues}.json (git dışı, build.js girdisi),
-   assets/audio/radio.json, assets/audio/youtube.json, data/hatira.json. Sonra build.js çalışır.
+   assets/audio/radio.json, assets/audio/youtube.json, data/hatira.json, data/dize.json. Sonra build.js çalışır.
+
 */
 const fs = require('fs');
 const path = require('path');
@@ -206,6 +207,8 @@ async function main() {
   writeJson(path.join(OUT, 'users.json'), users);
   writeJson(path.join(OUT, 'issues.json'), issues);
   writeJson(path.join(OUT, 'yonlendirmeler.json'), yonlendir);
+  /* Helezon'da Duyduk: uygulamada yayımlanan haberler (build.js /duyduk/ sayfasını bundan üretir). */
+  writeJson(path.join(OUT, 'haberler.json'), Array.isArray(site.haberler) ? site.haberler : []);
   console.log(`uygulama: ${site.eserler.length} eser (${posts.length} sayılı), ${issues.length} sayı, ${site.kayitlar.length} kayıt, ${site.videolar.length} video, ${site.hatira.length} not`);
   if (args.includes('--yalniz-indir')) return;
 
@@ -216,6 +219,8 @@ async function main() {
   writeJson('assets/audio/radio.json', radioList(site, live));
   writeJson('assets/audio/youtube.json', youtubeList(site));
   writeJson('data/hatira.json', hatiraList(site));
+  /* Günün dizesi: uygulamanın seçtiği dize (bugün + iki gün); ana sayfadaki takvim yaprağı o günün dizesini gösterir. */
+  writeJson('data/dize.json', (site.dizeler || []).map((d) => ({ g: d.gun, l: d.satirlar, t: d.siir, a: d.sair, s: d.eser })));
   /* Eski yazar adresi kırılmasın: yönlendirme sayfası. */
   for (const { eski, yeni } of yonlendir) {
     const dosya = path.join(ROOT, eski, 'index.html');
