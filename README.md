@@ -16,10 +16,12 @@ sayı sayfaları. Uygulama `/api/disa/site` adresinden herkese açık bir dışa
 
 | Yol | Ne var |
 |---|---|
-| `index.html` | Ana sayfa: video hero, bölümler şeridi, çark, takvim yaprağı, radyo, son sayı, yazarlar, arşiv, bülten |
+| `index.html` | Ana sayfa: video hero, son sayı, bölümler şeridi, radyo, şiir, öne çıkan, takvim yaprağı, çay molası, çark, türler, yazarlar, arşiv, bülten |
 | `assets/site.css`, `assets/site.js` | Arşiv sayfalarının ortak stil ve davranışı (7 dilli arayüz, arama) |
-| `assets/extras.css`, `assets/extras.js` | Nostaljik eklentiler: gaz lambası, ayraç, çay bardağı, daktilo, atmosfer, kaset, lügat, alıntı kartı, mektup, takvim yaprağı, radyo, fiş kataloğu, sahaf rafı, zaman helezonu, tefrika, hatıra defteri |
-| `assets/audio/` | Radyo kayıtları (edge-tts ile seslendirilmiş) ve `radio.json`, `youtube.json` |
+| `assets/extras.css`, `assets/extras.js` | Nostaljik eklentiler: gaz lambası, ayraç, çay molası, atmosfer, yazının ses kaydı, lügat, alıntı kartı, mektup, takvim yaprağı, fiş kataloğu, sahaf rafı, zaman helezonu, tefrika, hatıra defteri |
+| `assets/radyo.css`, `assets/radyo.js`, `assets/radyo/` | Ana sayfadaki radyo: kadran, düğmeler, program kartı, küçük oynatıcı ve görselleri |
+| `assets/audio/` | `radio.json` ve `youtube.json` (üretilir). Klasördeki mp3'ler eski ücretsiz seslerdir, sitede çalınmaz |
+| `docs/tasarim-analizi.md` | Tasarım kararları ve dayandığı site incelemesi |
 | `yazi/`, `yazar/`, `tur/`, `sayi/`, `arsiv/`, `yazilar/`, `yazarlar/`, `duyduk/`, `uygulama/`, `hatira-defteri/`, `ayraclar/` | Üretilen sayfalar (elle düzenleme; `_build/build.js` yeniden yazar). Tefrika gizli (`TEFRIKA_ACIK`, `/tefrika/` ana sayfaya yönlenir) |
 | `data/` | `pieces.json` (arama ve radyo için yazı dizini), `issues.json`, `hatira.json` (onaylı hatıra defteri notları), `dize.json` (uygulamanın günün dizesi; takvim yaprağı) |
 | `_build/` | Derleme betikleri. `kaynak-uygulama.js` uygulama dışa aktarımını indirip `build.js`'i çalıştırır; `arsiv-eslemesi.json` ve `arsiv-govde.json` WordPress dönemindeki adresleri ve işaretlemeyi korur. `_build/raw/`, `_build/raw-uygulama/` git dışında |
@@ -49,9 +51,18 @@ yazar düzeltilince uygulamanınki geçer.
 
 ## Radyo kayıtları
 
-Kayıtlar `edge-tts` (Microsoft nöral Türkçe sesler Emel ve Ahmet) ile üretilir:
-`_build/tts-stdout.py` metni stdin'den alır, MP3'ü stdout'a yazar. İş listeleri
-`_build/jobs.ndjson` (şiirler) ve `_build/jobs-prose.ndjson` (diğer türler), manifest `assets/audio/radio.json`.
+Radyoda yalnız ElevenLabs'teki iki sesimiz (`el-kadin`, `el-erkek`) ve gerçek insan okumaları çalar.
+Kayıt uygulamada üretilir, panelde onaylanır; sonraki aktarımda `assets/audio/radio.json`'a kendiliğinden girer.
+Eleme `_build/kaynak-uygulama.js` içindeki `radyoyaUygun()` işlevindedir: eski ücretsiz sesleri dışarıda bırakır.
+Uygulama aktarımı kayıtta `ses` alanını verirse yalnız `el-` ile başlayanlar alınır. Kaydı olmayan yazı radyoda
+görünmez; hiç kaydı olmayan tür kadranda soluk durur ve "henüz yayında değil" der.
+
+Radyonun görselleri Blender ile üretilir (yalnız görünümü değiştirmek için gerekir):
+
+```bash
+blender -b -P _build/radyo/radyo.py -- masa cikti   # ikinci tur: kule (telefon)
+python _build/radyo/paketle.py cikti                # assets/radyo/ içine webp yazar
+```
 
 ## Hatıra defteri
 
