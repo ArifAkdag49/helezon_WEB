@@ -147,6 +147,8 @@ function eskiSira(list, old, key) {
      uygulama hâlâ o adresleri kullanıyor.
    - Dışa aktarım sesi bildirirse ("ses": "el-erkek") yalnız el-* geçer. Henüz bildirmiyor; o zamana kadar uygulamada
      ücretsiz sesle üretildiği bilinen kayıtlar aşağıdaki listeyle ayıklanır (yeni sürümü ?v=2 ile gelir, o geçer). */
+/* Radyoda çalınması istenmeyen eserler (slug). Kayıt yazının kendi sayfasındaki "Dinle" kutusunda kalır. */
+const RADYO_DISI = ['hu-tahsin-i-kelam'];
 const UCRETSIZ_SES = ['/api/medya/fc051e92-'];
 function radyoyaUygun(k) {
   if (/\/assets\/audio\//.test(k.url)) return false;
@@ -174,6 +176,7 @@ function radioList(site, posts) {
       d: e && e.yayin ? wpDate(e.yayin).slice(0, 10) : '',
       g: k.tur || (e ? e.tur : ''),
       gn: e ? e.turAdi : '',
+      ...(RADYO_DISI.includes(k.eser) ? { radyoda: 0 } : {}),
       file,
       dur: durOf.get(file) || k.sure || 0,
       mood: k.ruh || 'sakin',
