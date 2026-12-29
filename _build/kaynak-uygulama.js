@@ -142,18 +142,34 @@ function eskiSira(list, old, key) {
   return list.map((x, i) => [x, at.has(key(x)) ? at.get(key(x)) : old.length + i]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
 }
 
-/* Radyo listesi (assets/audio/radio.json): kayıtlar + onaylı yapay ses. Sitedeki dosyalar yerel yoldan çalar, süre eskisinden korunur. */
+/* Radyoda yalnız gerçek insan kayıtları ve dergimizin ElevenLabs sesleri (el-kadin, el-erkek) çalar.
+   - Sitedeki /assets/audio/*.mp3 dosyaları eski ücretsiz sesle (edge-tts) üretildi: listeye girmez. Dosyalar silinmez,
+     uygulama hâlâ o adresleri kullanıyor.
+   - Dışa aktarım sesi bildirirse ("ses": "el-erkek") yalnız el-* geçer. Henüz bildirmiyor; o zamana kadar uygulamada
+     ücretsiz sesle üretildiği bilinen kayıtlar aşağıdaki listeyle ayıklanır (yeni sürümü ?v=2 ile gelir, o geçer). */
+const UCRETSIZ_SES = ['/api/medya/fc051e92-'];
+function radyoyaUygun(k) {
+  if (/\/assets\/audio\//.test(k.url)) return false;
+  if (!k.yapay) return true;
+  if (k.ses) return /^el-/.test(k.ses);
+  return !UCRETSIZ_SES.some((u) => k.url.includes(u) && /[?&]v=1$/.test(k.url));
+}
+
+/* Radyo listesi (assets/audio/radio.json). Sayfası olmayan yazı listeye girmez; "sayımız yayında" duyurusu sayısına bağlanır. */
 function radioList(site, posts) {
   const old = readJson(path.join(ROOT, 'assets/audio/radio.json'), []);
   const durOf = new Map(old.map((r) => [r.file, r.dur]));
   const bySlug = new Map(site.eserler.map((e) => [e.slug, e]));
-  const list = site.kayitlar.map((k) => {
+  const uygun = site.kayitlar.filter(radyoyaUygun);
+  const list = uygun.map((k) => {
     const e = k.eser ? bySlug.get(k.eser) : null;
-    const file = k.url.startsWith(`${SITE}/`) ? k.url.slice(SITE.length) : k.url;
+    const file = k.url;
+    let u = e ? `/yazi/${e.slug}/` : '';
+    if (e && !posts.has(u) && e.sayi != null && fs.existsSync(path.join(ROOT, 'sayi', String(e.sayi), 'index.html'))) u = `/sayi/${e.sayi}/`;
     return {
       t: e ? e.baslik : k.baslik,
       a: k.yazar || (e && e.yazar ? e.yazar.ad : ''),
-      u: e ? `/yazi/${e.slug}/` : '',
+      u,
       n: e ? e.sayi : null,
       d: e && e.yayin ? wpDate(e.yayin).slice(0, 10) : '',
       g: k.tur || (e ? e.tur : ''),
@@ -161,8 +177,11 @@ function radioList(site, posts) {
       file,
       dur: durOf.get(file) || k.sure || 0,
       mood: k.ruh || 'sakin',
+      /* insan: gerçek kayıt (okuyanın adıyla); değilse derginin kendi sesi */
+      ...(k.yapay ? {} : { r: k.okuyan || '', insan: 1 }),
     };
-  }).filter((r) => !r.u || posts.has(r.u));
+  }).filter((r) => !r.u || posts.has(r.u) || r.u.startsWith('/sayi/'));
+  console.log(`radyo: ${list.length} kayıt (${site.kayitlar.length - uygun.length} eski ücretsiz ses dışarıda)`);
   return eskiSira(list, old, (r) => r.file);
 }
 

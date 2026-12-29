@@ -221,15 +221,18 @@ genreList.forEach(g => g.url = `/tur/${g.slug}/`);
 /* ---------------- templates ---------------- */
 const NAV = `
 <header class="nav solid" id="nav">
-  <a href="/" class="wordmark" aria-label="Helezon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a2 2 0 1 1 -4 0a3 3 0 1 0 6 0a4 4 0 1 1 -8 0a5 5 0 1 0 10 0a6 6 0 1 1 -12 0a7 7 0 1 0 14 0a8 8 0 1 1 -16 0a9 9 0 1 0 18 0"/></svg>Helezon</a>
-  <nav class="nav-links" aria-label="Main">
+  <a href="/" class="wordmark" aria-label="Helezon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a2 2 0 1 0 -4 0a3 3 0 1 0 6 0a4 4 0 1 0 -8 0a5 5 0 1 0 10 0a6 6 0 1 0 -12 0a7 7 0 1 0 14 0a8 8 0 1 0 -16 0a9 9 0 1 0 18 0"/></svg>Helezon</a>
+  <a class="skip" href="#icerik" data-x="skip">İçeriğe geç</a>
+<nav class="nav-links" aria-label="Main">
     <a href="/sayi/${issueList[0].n}/" data-i18n="nav.latest">Son Sayı</a>
     <a href="/yazilar/" data-i18n="nav.pieces">Yazılar</a>
     <a href="/yazarlar/" data-i18n="nav.authors">Yazarlar</a>
     <a href="/arsiv/" data-i18n="nav.archive">Arşiv</a>
+    <a href="/#radyo-sec" data-x="radyoNav">Radyo</a>
     <a href="/#about" data-i18n="nav.about">Hakkında</a>
   </nav>
   <div class="nav-right">
+    <a class="ara-link" href="/yazilar/#q" data-x-label="search" aria-label="Ara"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a>
     <div class="lang" id="lang">
       <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span id="langCode">TR</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></button>
       <div class="lang-menu" id="langMenu" role="listbox">
@@ -246,8 +249,10 @@ const NAV = `
     <li><a href="/yazilar/" data-i18n="nav.pieces">Yazılar</a></li>
     <li><a href="/yazarlar/" data-i18n="nav.authors">Yazarlar</a></li>
     <li><a href="/arsiv/" data-i18n="nav.archive">Arşiv</a></li>
+    <li><a href="/#radyo-sec" data-x="radyoNav">Radyo</a></li>
     ${TEFRIKA_ACIK ? '<li><a href="/tefrika/" data-i18n="nav.tefrika">Tefrika</a></li>\n    ' : ''}<li><a href="/duyduk/" data-i18n="nav.duyduk">Helezon’da Duyduk</a></li>
     <li><a href="/hatira-defteri/" data-i18n="nav.guestbook">Hatıra Defteri</a></li>
+    <li><a href="/ayraclar/" data-i18n="nav.bookmarks">Ayraçlarım</a></li>
     <li><a href="/uygulama/" data-i18n="nav.app">Uygulama</a></li>
     <li><a href="/#about" data-i18n="nav.about">Hakkında</a></li>
   </ul>
@@ -257,7 +262,7 @@ const FOOTER = `
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a2 2 0 1 1 -4 0a3 3 0 1 0 6 0a4 4 0 1 1 -8 0a5 5 0 1 0 10 0a6 6 0 1 1 -12 0a7 7 0 1 0 14 0a8 8 0 1 1 -16 0a9 9 0 1 0 18 0"/></svg><span data-i18n="footer.brand">Helezon Dergisi</span></div>
+      <div><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a2 2 0 1 0 -4 0a3 3 0 1 0 6 0a4 4 0 1 0 -8 0a5 5 0 1 0 10 0a6 6 0 1 0 -12 0a7 7 0 1 0 14 0a8 8 0 1 0 -16 0a9 9 0 1 0 18 0"/></svg><span data-i18n="footer.brand">Helezon Dergisi</span></div>
         <p class="tagline" data-i18n="footer.tag">Edebiyatın, sanatın ve düşüncenin izinde.</p></div>
       <div><p class="col-title" data-i18n="footer.follow">Takip et</p><ul>
         <li><a href="https://www.instagram.com/helezon.dergisi/" target="_blank" rel="noopener">Instagram</a></li>
@@ -306,16 +311,16 @@ ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 ${published ? `<meta property="article:published_time" content="${esc(published)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#0e0d0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0d0b'/%3E%3Cpath d='M32 32m-2 0a2 2 0 1 0 4 0a4 4 0 1 1 -8 0a6 6 0 1 0 12 0a8 8 0 1 1 -16 0a10 10 0 1 0 20 0a12 12 0 1 1 -24 0a14 14 0 1 0 28 0a16 16 0 1 1 -32 0a18 18 0 1 0 36 0' fill='none' stroke='%23f7f3ec' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0d0b'/%3E%3Cpath d='M32 32m-2 0a2 2 0 1 0 4 0a4 4 0 1 0 -8 0a6 6 0 1 0 12 0a8 8 0 1 0 -16 0a10 10 0 1 0 20 0a12 12 0 1 0 -24 0a14 14 0 1 0 28 0a16 16 0 1 0 -32 0a18 18 0 1 0 36 0' fill='none' stroke='%23f7f3ec' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Amiri:ital,wght@0,400;1,400&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Amiri:ital,wght@0,400;1,400&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/extras.css">
 ${extraHead}
 </head>
 <body class="${bodyClass}">
 ${NAV}
-<main>
+<main id="icerik" tabindex="-1">
 ${body}
 </main>
 ${FOOTER}
@@ -325,16 +330,31 @@ ${FOOTER}
 
 const issueLabel = n => { const is = issues[n]; return is ? `${MONTHS_TR[is.m-1]} ${is.y}` : ''; };
 const fmtDate = d => { const y = d.slice(0,4), m = +d.slice(5,7), day = +d.slice(8,10); return `${day} ${MONTHS_TR[m-1]} ${y}`; };
+/* okuma süresi: dakikada 180 kelime (assets/extras.js ile aynı) */
+const dkOf = a => a.dk || (a.dk = Math.max(1, Math.round((stripTags(a.content).split(/\s+/).filter(Boolean).length) / 180)));
 function pieceRow(a, { showIssue = true, showAuthor = true } = {}){
-  return `<li><a href="${a.url}"><span class="tag">${esc(GENRE_NAME[a.genre] || a.genre)}${a.translation && a.genre !== 'ceviri' ? ' · <span data-i18n="cat.translation">Çeviri</span>' : ''}</span><span class="t">${esc(a.title)}</span>${showAuthor ? `<span class="by">${esc(a.author)}</span>` : ''}${showIssue ? `<span class="no"><span data-i18n="l.issue">Sayı</span> ${a.n} · ${esc(issueLabel(a.n))}</span>` : ''}<i class="arr"></i></a></li>`;
+  return `<li data-dk="${dkOf(a)}"><a href="${a.url}"><span class="tag">${esc(GENRE_NAME[a.genre] || a.genre)}${a.translation && a.genre !== 'ceviri' ? ' · <span data-i18n="cat.translation">Çeviri</span>' : ''}</span><span class="t">${esc(a.title)}</span>${showAuthor ? `<span class="by">${esc(a.author)}</span>` : ''}${showIssue ? `<span class="no"><span data-i18n="l.issue">Sayı</span> ${a.n} · ${esc(issueLabel(a.n))}</span>` : ''}<i class="arr"></i></a></li>`;
 }
 function pieceCard(a){
   return `<a class="pcard" href="${a.url}">${a.img ? `<div class="frame"><img src="${esc(a.img)}" alt="" loading="lazy"></div>` : '<div class="frame frame-empty"></div>'}<div class="pcard-body"><span class="tag">${esc(GENRE_NAME[a.genre] || a.genre)}</span><h3>${esc(a.title)}</h3><span class="by">${esc(a.author)}</span></div></a>`;
 }
+/* Küçük kapak kutuları: WordPress dönemindeki kapakların 768 px'lik eşi (yaklaşık %40 hafif). İki eski kapakta bu boy yok. */
+const kucukKapak = u => u && /helezondergisi\.com\/wp-content\//.test(u) && !/\/(?:Kapak-5|kapakk)-1024x/.test(u) ? u.replace(/-1024x640(\.\w+)$/, '-768x480$1') : u;
+/* kapak görseli olmayan sayılar: sahaf rafındaki cilt renkleri (assets/extras.js tones) */
+const CILT = ['#6e1f2a', '#3f2a1f', '#5b6b3e', '#a8792a', '#4a5a6a', '#5a3b5e', '#2f5f5c', '#8a4a2a'];
 function coverTile(is){
-  const inner = is.cover ? `<img src="${esc(is.cover)}" alt="${SITE_NAME} Sayı ${is.n} kapağı" loading="lazy" draggable="false">` : `<div class="cover-typo"><span class="wm">Helezon</span><span class="big">${String(is.n).padStart(2,'0')}</span></div>`;
-  return `<a class="cover${is.cover ? '' : ' typo'}" data-year="${is.y}" href="${is.url}" aria-label="Sayı ${is.n}">${inner}<div class="bottom"><div class="no">${String(is.n).padStart(2,'0')}</div><div class="season"><span data-i18n="l.issue">Sayı</span> ${is.n}<br>${esc(is.label)}</div></div></a>`;
+  const inner = is.cover ? `<img src="${esc(kucukKapak(is.cover))}" alt="${SITE_NAME} Sayı ${is.n} kapağı" loading="lazy" draggable="false">` : `<div class="cover-typo"><span class="wm">Helezon</span><span class="big">${String(is.n).padStart(2,'0')}</span></div>`;
+  return `<a class="cover${is.cover ? '' : ' typo'}" data-year="${is.y}" href="${is.url}" aria-label="Sayı ${is.n}"${is.cover ? '' : ` style="--s:${CILT[is.n % CILT.length]}"`}>${inner}<div class="bottom"><div class="no">${String(is.n).padStart(2,'0')}</div><div class="season"><span data-i18n="l.issue">Sayı</span> ${is.n}<br>${esc(is.label)}</div></div></a>`;
 }
+
+/* Uzun listeler (tür, yazar): listede arama, okuma süresi, yıla atlama. Eski yıllar kapalı gelir; süzünce açılır (assets/site.js). */
+function yilListesi(pieces, opt){
+  const byYear = {}; pieces.forEach(p => { const y = p.date.slice(0,4); (byYear[y] = byYear[y] || []).push(p); });
+  const years = Object.keys(byYear).sort((a, b) => b - a); let n = 0;
+  const bar = pieces.length < 16 ? '' : `<div class="liste-bar"><input type="search" id="listeAra" data-i18n-ph="l.inList" placeholder="Bu listede ara…" aria-label="Bu listede ara" autocomplete="off"><div class="sureler"><button type="button" class="on" data-min="0" data-max="999" data-i18n="l.lenAll">Her uzunluk</button><button type="button" data-min="0" data-max="4" data-i18n="l.lenS">5 dakikadan kısa</button><button type="button" data-min="5" data-max="12" data-i18n="l.lenM">5–12 dakika</button><button type="button" data-min="13" data-max="999" data-i18n="l.lenL">Uzun okuma</button></div>${years.length > 1 ? `<p class="yillar">${years.map(y => `<a href="#y${y}">${y}</a>`).join('')}</p>` : ''}<p class="count" id="listeSay" role="status"></p></div>`;
+  return bar + years.map(y => { const ac = n < 30; n += byYear[y].length; return `<details class="yil" id="y${y}"${ac ? ' open' : ''}><summary><h2>${y}</h2><small>${byYear[y].length} <span data-i18n="l.pieces">yazı</span></small></summary><ul class="toc">${byYear[y].map(p => pieceRow(p, opt)).join('')}</ul></details>`; }).join('');
+}
+const kartlar = (l, n = 4) => { const k = l.filter(p => p.img).slice(0, n); return k.length < 2 ? '' : `<section class="wrap"><div class="pgrid n${k.length}">${k.map(pieceCard).join('')}</div></section>`; };
 
 /* ---------------- write helpers ---------------- */
 function write(rel, html){ const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
@@ -361,7 +381,7 @@ articles.forEach((a, i) => {
       <p class="art-by"><a href="${a.authorUrl}">${esc(a.author)}</a>${a.interview ? ' <small data-i18n="l.interview">Röportaj</small>' : ''}${a.foreign ? ' <small data-i18n="l.foreign">Çeviri</small>' : ''}</p>
       <p class="art-date">${esc(fmtDate(a.date))}</p>
     </div>
-    ${a.img ? `<div class="art-figure"><div class="frame"><img src="${esc(a.img)}" alt="${esc(a.title + ' — ' + a.author)}" fetchpriority="high"></div></div>` : ''}
+    ${a.img ? `<div class="art-figure"><div class="tam"><img src="${esc(a.img)}" alt="${esc(a.title + ' — ' + a.author)}" fetchpriority="high"></div></div>` : ''}
   </header>
   <div class="art-body wrap${a.isPoem ? ' poem' : ''}" lang="tr">
 ${a.content}
@@ -378,8 +398,8 @@ ${a.content}
       ${prev ? `<a class="prev" href="${prev.url}"><span class="eyebrow" data-i18n="l.prev">Önceki</span><span class="t">${esc(prev.title)}</span><span class="by">${esc(prev.author)}</span></a>` : '<span></span>'}
       ${next ? `<a class="next" href="${next.url}"><span class="eyebrow" data-i18n="l.next">Sonraki</span><span class="t">${esc(next.title)}</span><span class="by">${esc(next.author)}</span></a>` : '<span></span>'}
     </nav>
-    ${others.length ? `<section class="related"><h2 class="sec-title"><span data-i18n="l.moreBy">Yazarın diğer yazıları</span> <a class="all" href="${a.authorUrl}">${esc(a.author)} →</a></h2><ul class="toc">${others.map(p => pieceRow(p, { showAuthor: false })).join('')}</ul></section>` : ''}
-    ${same.length ? `<section class="related"><h2 class="sec-title"><span data-i18n="l.sameIssue">Aynı sayıdan</span> <a class="all" href="${is.url}"><span data-i18n="l.issue">Sayı</span> ${a.n} →</a></h2><div class="pgrid">${same.slice(0,4).map(pieceCard).join('')}</div></section>` : ''}
+    ${others.length ? `<section class="related"><h2 class="sec-title"><span data-i18n="l.moreBy">Yazarın diğer yazıları</span> <a class="all" href="${a.authorUrl}">${esc(a.author)}</a></h2><ul class="toc">${others.map(p => pieceRow(p, { showAuthor: false })).join('')}</ul></section>` : ''}
+    ${same.length ? `<section class="related"><h2 class="sec-title"><span data-i18n="l.sameIssue">Aynı sayıdan</span> <a class="all" href="${is.url}"><span data-i18n="l.issue">Sayı</span> ${a.n}</a></h2><div class="pgrid">${same.slice(0,4).map(pieceCard).join('')}</div></section>` : ''}
   </footer>
 </article>`;
   /* "Poem" schema.org'da tür değil: şiir de Article, türü genre'da. İmzasız (Helezon) yazıda yazar derginin kendisi. */
@@ -402,10 +422,11 @@ authors.forEach(au => {
 <section class="hero-sm wrap">
   <p class="eyebrow"><span data-i18n="l.author">Yazar</span>${au.role ? ` · ${esc(au.role)}` : ''}</p>
   <h1 class="big">${esc(au.name)}</h1>
-  <p class="lead">${au.pieces.length} <span data-i18n="l.pieces">yazı</span> · ${esc(genresOf)} · ${esc(fmtDate(au.pieces[au.pieces.length-1].date).slice(-4))} → ${esc(au.pieces[0].date.slice(0,4))}</p>
+  <p class="lead">${au.pieces.length} <span data-i18n="l.pieces">yazı</span> · ${esc(genresOf)} · ${esc(fmtDate(au.pieces[au.pieces.length-1].date).slice(-4))}–${esc(au.pieces[0].date.slice(0,4))}</p>
 </section>
+${au.pieces.length > 5 ? kartlar(au.pieces) : ''}
 <section class="wrap list-sec">
-  ${years.map(y => `<h2 class="year">${y}</h2><ul class="toc">${byYear[y].map(p => pieceRow(p, { showAuthor: false })).join('')}</ul>`).join('')}
+  ${yilListesi(au.pieces, { showAuthor: false })}
 </section>`;
   const ilk = au.pieces[au.pieces.length-1].date.slice(0,4), son = au.pieces[0].date.slice(0,4);
   /* ProfilePage + Person; görev (rol) yalnız künyede/uygulamada kayıtlıysa. Biyografi yok: uydurulmaz, uygulamaya girilince eklenir. */
@@ -421,13 +442,13 @@ genreList.forEach(g => {
   const years = Object.keys(byYear).sort((a, b) => b - a);
   const body = `
 <section class="hero-sm wrap">
-  <p class="eyebrow" data-i18n="l.genre">Tür</p>
   <h1 class="big">${esc(g.name)}</h1>
-  <p class="lead">${g.pieces.length} <span data-i18n="l.pieces">yazı</span> · ${years[years.length-1]} → ${years[0]}</p>
+  <p class="lead">${g.pieces.length} <span data-i18n="l.pieces">yazı</span> · ${years[years.length-1]}–${years[0]}</p>
   <p class="genre-links">${genreList.filter(x => x !== g).slice(0, 12).map(x => `<a href="${x.url}">${esc(x.name)}<small>${x.pieces.length}</small></a>`).join('')}</p>
 </section>
+${kartlar(g.pieces)}
 <section class="wrap list-sec">
-  ${years.map(y => `<h2 class="year">${y}</h2><ul class="toc">${byYear[y].map(p => pieceRow(p)).join('')}</ul>`).join('')}
+  ${yilListesi(g.pieces)}
 </section>`;
   write(`tur/${g.slug}/index.html`, page({ title: g.name, desc: `Helezon Dergisi — ${g.name} türündeki ${g.pieces.length} yazı.`, body, canonical: g.url, bodyClass: 'page-list' }));
   urls.push({ loc: g.url });
@@ -439,7 +460,7 @@ issueList.forEach((is, i) => {
   const groups = {}; is.pieces.filter(p => !p.isEditorial).forEach(p => (groups[p.genre] = groups[p.genre] || []).push(p));
   const order = ['siir','hikaye','deneme','makale','biyografi','roportaj','mektup','hatira','gezi','ceviri','gorsel-siir','ebru','fotograf','kaligrafi','kaligrafi-gorsel-sanatlar','resim','tezhip','sinema','muzik','gorsel-sanatlar','sanat','edebiyat'];
   const groupKeys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  const lead = is.pieces.filter(p => !p.isEditorial && p.img).slice(0, 3);
+  const lead = is.pieces.filter(p => !p.isEditorial && p.img).slice(0, 4);
   const body = `
 <section class="issue-head wrap">
   <div class="issue-head-text">
@@ -452,7 +473,7 @@ issueList.forEach((is, i) => {
   </div>
   <div class="issue-cover">${is.cover ? `<img src="${esc(is.cover)}" alt="Helezon Sayı ${is.n} kapağı" fetchpriority="high">` : `<div class="cover typo static"><div class="cover-typo"><span class="wm">Helezon</span><span class="big">${String(is.n).padStart(2,'0')}</span></div><div class="bottom"><div class="no"></div><div class="season">${esc(is.label)}</div></div></div>`}</div>
 </section>
-${lead.length ? `<section class="wrap"><div class="pgrid">${lead.map(pieceCard).join('')}</div></section>` : ''}
+${kartlar(lead)}
 <section class="wrap list-sec">
   ${groupKeys.map(k => `<h2 class="year">${esc(GENRE_NAME[k] || k)}</h2><ul class="toc">${groups[k].map(p => pieceRow(p, { showIssue: false })).join('')}</ul>`).join('')}
 </section>`;
@@ -466,17 +487,15 @@ ${lead.length ? `<section class="wrap"><div class="pgrid">${lead.map(pieceCard).
 
 /* ---------------- archive ---------------- */
 {
-  const byYear = {}; issueList.forEach(is => (byYear[is.y] = byYear[is.y] || []).push(is));
-  const years = Object.keys(byYear).sort((a, b) => b - a);
   const body = `
 <section class="hero-sm wrap">
-  <p class="eyebrow" data-i18n="nav.archive">Arşiv</p>
   <h1 class="big" data-i18n="archive.title">Helezon Arşivi</h1>
-  <p class="lead">${issueList.length} <span data-i18n="l.issues">sayı</span> · ${articles.length} <span data-i18n="l.pieces">yazı</span> · ${authors.length} <span data-i18n="l.authors">yazar</span> · 2021 → 2026</p>
+  <p class="lead">${issueList.length} <span data-i18n="l.issues">sayı</span> · ${articles.length} <span data-i18n="l.pieces">yazı</span> · ${authors.length} <span data-i18n="l.authors">yazar</span> · 2021–${issueList[0].y}</p>
   <p class="genre-links">${genreList.slice(0, 14).map(x => `<a href="${x.url}">${esc(x.name)}<small>${x.pieces.length}</small></a>`).join('')}</p>
 </section>
-<section class="wrap"><h2 class="sec-title"><span data-x="shelf">Sahaf rafı</span><span class="all" data-x="shelfLead">Sırtından çek, kapağı çevir.</span></h2><div class="sahaf" id="sahaf"></div><h2 class="sec-title"><span data-x="spiral">Zaman helezonu</span><span class="all" data-x="spiralLead">Merkezden dışarı: ilk sayıdan bugüne.</span></h2><div class="zaman" id="zaman"></div></section>
-${years.map(y => `<section class="wrap list-sec"><h2 class="year">${y}</h2><div class="cover-grid">${byYear[y].map(coverTile).join('')}</div></section>`).join('')}`;
+<section class="wrap"><h2 class="sec-title"><span data-x="shelf">Sahaf rafı</span><span class="all" data-x="shelfLead">Sırtından çek, kapağı çevir.</span></h2><div class="sahaf" id="sahaf"></div></section>
+<section class="wrap kapaklar"><div class="cover-grid">${issueList.map(coverTile).join('')}</div></section>
+<section class="wrap"><h2 class="sec-title"><span data-x="spiral">Zaman helezonu</span><span class="all" data-x="spiralLead">Merkezden dışarı: ilk sayıdan bugüne.</span></h2><div class="zaman" id="zaman"></div></section>`;
   write('arsiv/index.html', page({ title: 'Arşiv', desc: `Helezon Dergisi arşivi: ${issueList.length} sayı, ${articles.length} yazı, 2021'den bugüne.`, body, canonical: '/arsiv/', bodyClass: 'page-list' }));
   urls.push({ loc: '/arsiv/' });
 }
@@ -485,13 +504,12 @@ ${years.map(y => `<section class="wrap list-sec"><h2 class="year">${y}</h2><div 
 {
   const body = `
 <section class="hero-sm wrap">
-  <p class="eyebrow" data-i18n="nav.pieces">Yazılar</p>
   <h1 class="big" data-i18n="l.allPieces">Tüm yazılar</h1>
-  <p class="lead">${articles.length} <span data-i18n="l.pieces">yazı</span> · 2021 → 2026</p>
+  <p class="lead">${articles.length} <span data-i18n="l.pieces">yazı</span> · 2021–${issueList[0].y}</p>
   <form class="search" id="searchForm" onsubmit="return false">
     <input type="search" id="q" data-i18n-ph="l.searchPh" placeholder="Başlık, yazar veya kelime ara…" autocomplete="off">
     <select id="fGenre"><option value="" data-i18n="l.allGenres">Tüm türler</option>${genreList.map(g => `<option value="${g.slug}">${esc(g.name)} (${g.pieces.length})</option>`).join('')}</select>
-    <select id="fYear"><option value="" data-i18n="l.allYears">Tüm yıllar</option>${[2026,2025,2024,2023,2022,2021].map(y => `<option value="${y}">${y}</option>`).join('')}</select>
+    <select id="fYear"><option value="" data-i18n="l.allYears">Tüm yıllar</option>${[...new Set(articles.map(a => a.date.slice(0,4)))].map(y => `<option value="${y}">${y}</option>`).join('')}</select>
   </form>
   <p class="count" id="count"></p>
 </section>
@@ -499,23 +517,27 @@ ${years.map(y => `<section class="wrap list-sec"><h2 class="year">${y}</h2><div 
 <section class="wrap list-sec"><ul class="toc" id="results"></ul><p class="more-wrap"><button class="btn ink" id="more" data-i18n="l.more">Daha fazla göster</button></p></section>`;
   write('yazilar/index.html', page({ title: 'Tüm yazılar', desc: `Helezon Dergisi'nin ${articles.length} yazısı: şiir, hikâye, deneme, makale, biyografi, çeviri ve sanat.`, body, canonical: '/yazilar/', bodyClass: 'page-list page-search' }));
   urls.push({ loc: '/yazilar/' });
-  const index = articles.map(a => ({ t: a.title, a: a.author, g: a.genre, gn: GENRE_NAME[a.genre] || a.genre, tr: a.translation ? 1 : 0, f: a.foreign ? 1 : 0, d: a.date.slice(0,10), n: a.n, u: a.url, s: (a.excerpt || '').slice(0, 140) }));
+  const index = articles.map(a => ({ t: a.title, a: a.author, g: a.genre, gn: GENRE_NAME[a.genre] || a.genre, tr: a.translation ? 1 : 0, f: a.foreign ? 1 : 0, d: a.date.slice(0,10), n: a.n, ay: a.n && issueLabel(a.n) && issueLabel(a.n) !== `${MONTHS_TR[+a.date.slice(5,7)-1]} ${a.date.slice(0,4)}` ? issueLabel(a.n) : undefined, dk: dkOf(a), u: a.url, s: (a.excerpt || '').slice(0, 140) }));
   write('data/pieces.json', JSON.stringify(index));
 }
 
 /* ---------------- all authors ---------------- */
 {
+  const alfa = [...authors].sort((a, b) => a.name.localeCompare(b.name, 'tr')), harfOf = au => { const h = [...au.name][0].toLocaleUpperCase('tr').replace('Â', 'A').replace('Î', 'İ'); return /\p{Script=Latin}/u.test(h) ? h : 'Kiril'; }, harfler = [...new Set(alfa.map(harfOf))];
   const initialsOf = n => { const parts = n.replace(/[.·]/g,' ').trim().split(/\s+/).filter(Boolean); return parts.length > 1 ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase() : parts[0].slice(0,2).toUpperCase(); };
   const body = `
 <section class="hero-sm wrap">
-  <p class="eyebrow" data-i18n="nav.authors">Yazarlar</p>
   <h1 class="big" data-i18n="l.allAuthors">Sözcüklerin ardındaki sesler</h1>
   <p class="lead">${authors.length} <span data-i18n="l.authors">yazar</span> · ${articles.length} <span data-i18n="l.pieces">yazı</span></p>
 </section>
-<section class="wrap list-sec">
+<section class="wrap">
   <div class="authors-grid big-grid">
-  ${authors.map(au => `<a class="author${au.role && /Yönetmeni|Editör$/.test(au.role) ? ' lead' : ''}" href="${au.url}"><span class="mark" aria-hidden="true">${esc([...au.name.split(/\s+/).slice(-1)[0]][0].toUpperCase())}</span><div class="veil"></div><span class="mono">${esc(initialsOf(au.name))}</span><div class="body"><div class="name">${esc(au.name)}</div><div class="role">${au.role ? esc(au.role) : `${au.pieces.length} <span data-i18n="l.pieces">yazı</span>`}</div></div></a>`).join('')}
+  ${authors.filter(au => au.name !== 'Helezon').slice(0, 12).map(au => `<a class="author${au.role && /Yönetmeni|Editör$/.test(au.role) ? ' koyu' : ''}" href="${au.url}"><span class="mark" aria-hidden="true">${esc([...au.name.split(/\s+/).slice(-1)[0]][0].toUpperCase())}</span><div class="veil"></div><span class="mono">${esc(initialsOf(au.name))}</span><div class="body"><div class="name">${esc(au.name)}</div><div class="role">${au.role ? esc(au.role) : `${au.pieces.length} <span data-i18n="l.pieces">yazı</span>`}</div></div></a>`).join('')}
   </div>
+</section>
+<section class="wrap list-sec" id="rehber">
+  <div class="liste-bar"><input type="search" id="yazarAra" data-i18n-ph="l.authorPh" placeholder="Yazar ara…" aria-label="Yazar ara" autocomplete="off"><p class="yillar">${harfler.map(h => `<a href="#h-${encodeURIComponent(h)}">${h}</a>`).join('')}</p><p class="count" id="yazarSay" role="status"></p></div>
+  <div class="rehber">${harfler.map(h => `<div class="harf" id="h-${h}"><h2>${h}</h2><ul>${alfa.filter(au => harfOf(au) === h).map(au => `<li><a href="${au.url}">${esc(au.name)}<small>${au.pieces.length}</small></a></li>`).join('')}</ul></div>`).join('')}</div>
 </section>`;
   write('yazarlar/index.html', page({ title: 'Yazarlar', desc: `Helezon Dergisi'nin ${authors.length} yazarı.`, body, canonical: '/yazarlar/', bodyClass: 'page-list' }));
   urls.push({ loc: '/yazarlar/' });
@@ -541,7 +563,7 @@ if (TEFRIKA_ACIK) {
 {
   const gb = path.join(ROOT, 'data', 'hatira.json'); if (!fs.existsSync(gb)) write('data/hatira.json', '[]');
   const body = `
-<section class="hero-sm wrap"><p class="eyebrow" data-x="guestbook">Hatıra Defteri</p><h1 class="big" data-x="guestbook">Hatıra Defteri</h1><p class="lead" data-x="gbLead">Bir satır bırak; editör onayından sonra deftere işlenir.</p></section>
+<section class="hero-sm wrap"><h1 class="big" data-x="guestbook">Hatıra Defteri</h1><p class="lead" data-x="gbLead">Bir satır bırak; editör onayından sonra deftere işlenir.</p></section>
 <section class="wrap list-sec defter">
   <div class="defter-list" id="defterList"></div>
   <form class="defter-form" id="defterForm"><div class="letter-paper"><input type="text" name="n" data-x-ph="yourName" placeholder="Adınız" required><input type="text" name="c" data-x-ph="city" placeholder="Şehir"><textarea name="m" data-x-ph="letterPh" placeholder="Mektubunuz…" required></textarea></div><div class="row"><button class="btn ink" type="submit" data-x="send">Gönder</button></div></form>
@@ -551,8 +573,10 @@ if (TEFRIKA_ACIK) {
 }
 {
   const body = `
-<section class="hero-sm wrap"><p class="eyebrow" data-x="bookmarks">Ayraçlarım</p><h1 class="big" data-x="bookmarks">Ayraçlarım</h1><p class="lead" data-x="noMarks">Henüz ayraç yok. Bir yazıdaki kurdeleye dokun.</p></section>
-<section class="wrap list-sec"><ul class="toc" id="marksList"></ul></section>`;
+<section class="hero-sm wrap"><h1 class="big" data-x="bookmarks">Ayraçlarım</h1><p class="lead" data-x="marksLead">Okurken kurdeleye dokunduğun yazılar bu cihazda, burada birikir.</p></section>
+<section class="wrap list-sec"><ul class="toc" id="marksList"></ul>
+<div class="bos" id="marksBos" hidden><svg viewBox="0 0 60 104" aria-hidden="true"><path d="M4 0h52v100L30 80 4 100z"/></svg><div><p data-x="noMarks">Henüz ayraç yok. Bir yazıdaki kurdeleye dokun.</p><a class="btn ink" href="/yazilar/" data-x="browse">Yazılara git</a></div></div></section>
+${kartlar(issueList[0].pieces.filter(p => !p.isEditorial))}`;
   write('ayraclar/index.html', page({ title: 'Ayraçlarım', desc: 'Kaydettiğiniz Helezon yazıları.', body, canonical: '/ayraclar/', bodyClass: 'page-list page-marks' }));
 }
 
@@ -573,22 +597,22 @@ if (TEFRIKA_ACIK) {
   <p class="haber-ust"><span class="kat">${esc(KAT[h.kategori] || h.kategori)}</span>${tarih ? `<time datetime="${esc(tarih)}">${esc(gun(tarih))}</time>` : ''}</p>
   <h2>${esc(h.baslik)}</h2>
   ${h.ozet ? `<p class="ozet">${esc(h.ozet)}</p>` : ''}
-  <p class="haber-alt">${ana ? `<a href="${esc(dis(ana.url))}" target="_blank" rel="noopener noreferrer nofollow">Kaynak: ${esc(ana.kaynak)} →</a>` : ''}<span>✓ ${esc(DOG[h.dogrulama] || DOG.unverified)}${kaynakSay > 1 ? ` · ${kaynakSay} kaynak` : ''}</span>${h.ozetYapay ? '<span>Özet yapay zekâ desteğiyle hazırlandı</span>' : ''}</p>
+  <p class="haber-alt">${ana ? `<a href="${esc(dis(ana.url))}" target="_blank" rel="noopener noreferrer nofollow">Kaynak: ${esc(ana.kaynak)}</a>` : ''}<span>✓ ${esc(DOG[h.dogrulama] || DOG.unverified)}${kaynakSay > 1 ? ` · ${kaynakSay} kaynak` : ''}</span>${h.ozetYapay ? '<span>Özet yapay zekâ desteğiyle hazırlandı</span>' : ''}</p>
   ${diger.length ? `<details><summary>Aynı haber ${diger.length} kaynakta daha</summary><ul>${diger.map(l => `<li><a href="${esc(dis(l.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(l.kaynak)}</a> · ${esc(host(l.url))}${l.tarih ? ' · ' + esc(gun(l.tarih)) : ''}</li>`).join('')}</ul></details>` : ''}
 </article>`;
   };
   const katlar = Object.keys(KAT).filter(k => haberler.some(h => h.kategori === k));
   const body = `
 <section class="hero-sm wrap">
-  <p class="eyebrow">Edebiyat haberleri</p>
   <h1 class="big" data-i18n="nav.duyduk">Helezon’da Duyduk</h1>
   <p class="lead">Edebiyat dünyasından kısa haberler. Her haberin kaynağı ve kaynaktaki yayın tarihi altında yazar; yayın kurulu kaynağı açıp doğrulamadan hiçbir haber buraya düşmez.</p>
   ${katlar.length > 1 ? `<p class="genre-links haber-kat"><a href="#" data-kat="" aria-current="true">Hepsi<small>${haberler.length}</small></a>${katlar.map(k => `<a href="#" data-kat="${k}">${esc(KAT[k])}<small>${haberler.filter(h => h.kategori === k).length}</small></a>`).join('')}</p>` : ''}
 </section>
 <section class="wrap list-sec haberler" id="haberler">
-  ${haberler.length ? haberler.map(kart).join('\n') : '<p class="lead">Henüz yayımlanmış haber yok. Yeni haberler yayın kurulunun onayından sonra burada.</p>'}
-  <p class="more-wrap"><a class="btn ink" href="${APP}/duyduk">Uygulamada bütün haberler →</a></p>
-</section>`;
+  ${haberler.length ? haberler.map(kart).join('\n') : '<div class="bos"><div><p>Şu an yayında haber yok. Yayın kurulunun onayladığı ilk haber burada görünecek; o zamana kadar son sayıya göz at.</p></div></div>'}
+  <p class="more-wrap"><a class="btn ink" href="${APP}/duyduk">Uygulamada bütün haberler</a></p>
+</section>
+${haberler.length ? '' : kartlar(issueList[0].pieces.filter(p => !p.isEditorial))}`;
   write('duyduk/index.html', page({ title: 'Helezon’da Duyduk', desc: 'Edebiyat dünyasından kısa, kaynaklı haberler: yeni kitaplar, ödüller, festivaller ve söyleşiler.', body, canonical: '/duyduk/', bodyClass: 'page-list page-duyduk' }));
   urls.push({ loc: '/duyduk/' });
 }
@@ -608,11 +632,11 @@ if (TEFRIKA_ACIK) {
     ['Rastgele bir eser', 'Arşivden sana bir eser seçsin.', '/rastgele'],
   ];
   const body = `
-<section class="hero-sm wrap">
-  <p class="eyebrow" data-i18n="nav.app">Uygulama</p>
+<section class="hero-sm wrap app-bas"><div>
   <h1 class="big">Helezon uygulaması</h1>
   <p class="lead">Bu sitedeki her yazı, sayı, radyo kaydı ve hatıra notu uygulamadan gelir; okumak iki yerde de aynı. Hesap isteyen bölümler uygulamada. Telefonda tarayıcının menüsünden “Ana ekrana ekle” ile uygulama gibi kullanabilirsin.</p>
-  <p><a class="btn ink" href="${APP}/">Uygulamayı aç →</a></p>
+  <p><a class="btn ink" href="${APP}/">Uygulamayı aç</a></p></div>
+  <div class="telefon"><img src="/assets/uygulama-telefon.webp" width="390" height="844" alt="Helezon uygulamasının telefondaki ana ekranı"></div>
 </section>
 <section class="wrap list-sec">
   <ul class="app-grid">${ozellikler.map(([t, d, u]) => `<li><a href="${APP}${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>
@@ -667,7 +691,7 @@ const ARTICLES = [
 ${sirali.map((a, i) => ' ' + js({ t: a.title, a: a.author, c: turOf(a), u: a.url, img: a.img || undefined, ex: i < 5 ? ozet(a) || undefined : undefined })).join(',\n')}
 ];
 const COVERS = [
-${issueList.filter(is => is.cover).map(is => '  ' + js({ n: is.n, y: is.y, m: is.m, img: is.cover, url: is.url })).join(',\n')}
+${issueList.filter(is => is.cover).map(is => '  ' + js({ n: is.n, y: is.y, m: is.m, img: kucukKapak(is.cover), url: is.url })).join(',\n')}
 ];
 /* son-sayi:son */`);
 
@@ -701,6 +725,7 @@ ${dizeler(siir).slice(0, 6).map((x, i) => `      <p class="verse-line${i === 1 |
   html = html.replace(/(<a [^>]*href="\/yazilar\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<small>)\d+(?=<\/small>)/g, (m, bas) => bas + articles.length);
   html = html.replace(/(data-say="sayi">)\d+/g, (m, bas) => bas + latest.n).replace(/(data-say="yazi">)\d+/g, (m, bas) => bas + articles.length);
   html = html.replace(/(<h2 class="reveal" data-i18n="poetry\.issue">)[^<]*/, (m, bas) => `${bas}${latest.n}. Sayı`).replace(/(id="issueLabel">)[^<]*/, (m, bas) => bas + latest.label);
+  html = html.replace(/(id="issue(?:Cover|Link)" href=")[^"]*/g, (m, bas) => bas + latest.url);
   const kapak = (issueList.find(is => is.cover) || {}).cover;
   if (kapak) html = html.replace(/(<meta property="og:image" content=")[^"]*/, (m, bas) => bas + esc(kapak));
   fs.writeFileSync(dosya, crlf ? html.replace(/\n/g, '\r\n') : html);
