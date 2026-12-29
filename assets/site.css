@@ -90,6 +90,7 @@ h1.big{font-size:clamp(44px,7vw,110px);line-height:.95;margin-top:14px}
 .pcard{display:flex;flex-direction:column;gap:14px}
 .pcard .frame,.art-figure .frame{position:relative;overflow:hidden;background:var(--cream);aspect-ratio:3/4}
 .pcard .frame img,.art-figure .frame img{width:100%;height:100%;object-fit:cover;object-position:90% 50%;transform:scale(1.02);transition:transform 1.4s var(--ease)}
+/* Uygulamada seçilen görsellerde çizim ve alıntı soldadır; WordPress görsellerinde konu sağda. */.pcard .frame img[src*="/api/kapak/"],.art-figure .frame img[src*="/api/kapak/"]{object-position:10% 50%}
 .pcard:hover .frame img{transform:scale(1.08)}
 .frame-empty{background:linear-gradient(160deg,var(--ivory),var(--cream))}
 .pcard h3{font-size:clamp(20px,1.7vw,26px);line-height:1.12;margin-top:6px}
