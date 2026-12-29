@@ -146,7 +146,7 @@ function dil(){ $('#radyoLead').textContent = T('lead'); $('.etiket.s', kok).tex
 new MutationObserver(dil).observe(html, { attributes: true, attributeFilter: ['lang'] });
 function al(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }); }
 Promise.all([al('/assets/audio/radio.json'), al('/assets/audio/youtube.json')]).then(function(d){
-  KAYIT = d[0]; YT = d[1];
+  KAYIT = d[0].filter(function(r){ return r.radyoda !== 0; }); YT = d[1];
   IST = SIRA.map(function(s){ return { g: s[0], ad: s[1], k: [] }; });
   KAYIT.forEach(function(r, i){ var s = IST.find(function(x){ return x.g === r.g; }); if (!s) IST.push(s = { g: r.g, ad: r.gn || r.g, k: [] }); s.k.push(i); });
   yazSes(ses); dil(); var y = enYakin(0, true); if (y.i >= 0) yazDeger(yer(y.i));
