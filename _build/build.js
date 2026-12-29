@@ -700,7 +700,7 @@ ${dizeler(siir).slice(0, 6).map((x, i) => `      <p class="verse-line${i === 1 |
   html = html.replace(/(<a [^>]*href="\/tur\/([a-z-]+)\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<small>)\d+(?=<\/small>)/g, (m, bas, g) => bas + (genres[g] ? genres[g].pieces.length : 0));
   html = html.replace(/(<a [^>]*href="\/yazilar\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<small>)\d+(?=<\/small>)/g, (m, bas) => bas + articles.length);
   html = html.replace(/(data-say="sayi">)\d+/g, (m, bas) => bas + latest.n).replace(/(data-say="yazi">)\d+/g, (m, bas) => bas + articles.length);
-  html = html.replace(/(id="issueLabel">)[^<]*/, (m, bas) => `${bas}Sayı ${latest.n} · ${latest.label}`);
+  html = html.replace(/(<h2 class="reveal" data-i18n="poetry\.issue">)[^<]*/, (m, bas) => `${bas}${latest.n}. Sayı`).replace(/(id="issueLabel">)[^<]*/, (m, bas) => bas + latest.label);
   const kapak = (issueList.find(is => is.cover) || {}).cover;
   if (kapak) html = html.replace(/(<meta property="og:image" content=")[^"]*/, (m, bas) => bas + esc(kapak));
   fs.writeFileSync(dosya, crlf ? html.replace(/\n/g, '\r\n') : html);

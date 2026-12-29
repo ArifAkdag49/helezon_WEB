@@ -168,6 +168,7 @@ html[dir="rtl"] .behind-figure figcaption{letter-spacing:0}
 .section-head .sub span{display:block}
 .issue-label{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .issue-label .rule{width:40px}
+.issue-ay{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,38px);line-height:1.2;color:var(--ink-2);margin-top:14px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,36px)}
 .card{position:relative;display:flex;flex-direction:column;gap:18px}
 .card .frame{width:100%;aspect-ratio:3/4}
@@ -722,8 +723,9 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="issue-label reveal"><span class="rule"></span><span class="eyebrow" id="issueLabel">Sayı 63 · Ocak 2027</span></div>
-        <h2 class="reveal" data-i18n="issue.title">Latest Issue</h2>
+        <div class="issue-label reveal"><span class="rule"></span><span class="eyebrow" data-i18n="issue.title">Son Sayı</span></div>
+        <h2 class="reveal" data-i18n="poetry.issue">63. Sayı</h2>
+        <p class="issue-ay reveal" id="issueLabel">Ocak 2027</p>
       </div>
       <p class="sub reveal"><span data-i18n="issue.s1">New stories.</span><span data-i18n="issue.s2">New verses.</span><span data-i18n="issue.s3">New voices.</span></p>
     </div>
@@ -1169,7 +1171,7 @@ function renderIssue(){
     `<li><a href="/sayi/${SON.n}/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.fullIssue)}</span><span class="by"></span><i class="arr"></i></a></li><li><a href="/yazilar/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.allPieces)}</span><span class="by">${SON.yazi}</span><i class="arr"></i></a></li></ol></div>`;
   document.getElementById('issueGrid').classList.toggle('gorselsiz', !A.slice(0, 4).some(a => a.img));
   document.getElementById('issueGrid').innerHTML = cardHTML(A[0],'c1',d) + cardHTML(A[1],'c2',d) + cardHTML(A[2],'c3',d) + cardHTML(A[3],'c4',d) + c5 + toc;
-  document.getElementById('issueLabel').textContent = `${d.issue.no} ${SON.n} · ${d.months[SON.m - 1]} ${SON.y}`;
+  document.getElementById('issueLabel').textContent = `${d.months[SON.m - 1]} ${SON.y}`;
 }
 function initials(n){ const parts = n.replace(/[.·]/g,' ').trim().split(/\s+/).filter(Boolean); return parts.length > 1 ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase() : parts[0].slice(0,2).toUpperCase(); }
 function renderAuthors(){
