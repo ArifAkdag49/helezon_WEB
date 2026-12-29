@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Helezon Dergisi">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:image" content="https://helezondergisi.com/wp-content/uploads/2026/09/1-10-1024x640.png">
+<meta property="og:image" content="https://helezondergisi.com/wp-content/uploads/2026/12/Kapak-kasim-2026-_-61-1024x640.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0d0b'/%3E%3Cpath d='M32 32m-2 0a2 2 0 1 0 4 0a4 4 0 1 1 -8 0a6 6 0 1 0 12 0a8 8 0 1 1 -16 0a10 10 0 1 0 20 0a12 12 0 1 1 -24 0a14 14 0 1 0 28 0a16 16 0 1 1 -32 0a18 18 0 1 0 36 0' fill='none' stroke='%23f7f3ec' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,6 +196,12 @@ html[dir="rtl"] .card:hover h3{transform:translateX(-6px)}
 .card.c5 .card-meta .by,.card.c5 .more{color:var(--warm)}
 .card.c5 p.ex{color:rgba(247,243,236,.75)}
 .card.c5 .quote-mark{font-family:var(--serif);font-size:96px;line-height:.6;color:var(--wine);margin-bottom:26px}
+/* son sayının görselleri henüz seçilmediyse: iki sıra, boşluksuz */
+@media (min-width:1001px){
+  .grid.gorselsiz .card.c1,.grid.gorselsiz .card.c4{grid-column:1/7}
+  .grid.gorselsiz .card.c1{grid-row:1}
+  .grid.gorselsiz .card.c5{grid-column:7/13}
+}
 .toc{grid-column:1/13;margin-top:clamp(24px,3vw,48px)}
 .toc .eyebrow{margin-bottom:12px}
 .toc ol{list-style:none}
@@ -220,7 +226,7 @@ html[dir="rtl"] .card:hover h3{transform:translateX(-6px)}
 .featured h2{font-size:clamp(40px,6vw,96px);line-height:1;max-width:14ch}
 .featured h2 .kicker{display:block;font-size:.5em;font-style:italic;line-height:1.2;margin-bottom:.4em;color:rgba(247,243,236,.85)}
 .featured-desc .verse{font-family:var(--serif);font-size:clamp(20px,1.9vw,27px);line-height:1.35;font-style:italic;color:rgba(247,243,236,.92)}
-.featured-desc .author{margin-top:22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,243,236,.7)}
+.featured-desc .imza{margin-top:22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,243,236,.7)}
 .featured-desc .btn{margin-top:34px}
 
 /* ---------- Poetry ---------- */
@@ -581,16 +587,16 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
   <div class="wrap">
     <span class="lbl" data-i18n="cat.sections">Bölümler</span>
     <div class="flow-clip"><div class="flow" id="stripFlow">
-    <a class="reveal" href="/tur/siir/" style="--c:#6e1f2a"><i class="dot"></i><span data-i18n="cats.poetry">Şiir</span><small>266</small></a>
-    <a class="reveal" href="/tur/hikaye/" style="--c:#5b6b3e"><i class="dot"></i><span data-i18n="cats.stories">Hikâye</span><small>69</small></a>
-    <a class="reveal" href="/tur/deneme/" style="--c:#a8792a"><i class="dot"></i><span data-i18n="cats.essays">Deneme</span><small>68</small></a>
-    <a class="reveal" href="/tur/makale/" style="--c:#4a5a6a"><i class="dot"></i><span data-i18n="cat.article">Makale</span><small>42</small></a>
-    <a class="reveal" href="/tur/biyografi/" style="--c:#5a3b5e"><i class="dot"></i><span data-i18n="cats.biography">Biyografi</span><small>53</small></a>
-    <a class="reveal" href="/tur/ceviri/" style="--c:#2f5f5c"><i class="dot"></i><span data-i18n="cats.translation">Çeviri</span><small>58</small></a>
+    <a class="reveal" href="/tur/siir/" style="--c:#6e1f2a"><i class="dot"></i><span data-i18n="cats.poetry">Şiir</span><small>288</small></a>
+    <a class="reveal" href="/tur/hikaye/" style="--c:#5b6b3e"><i class="dot"></i><span data-i18n="cats.stories">Hikâye</span><small>76</small></a>
+    <a class="reveal" href="/tur/deneme/" style="--c:#a8792a"><i class="dot"></i><span data-i18n="cats.essays">Deneme</span><small>78</small></a>
+    <a class="reveal" href="/tur/makale/" style="--c:#4a5a6a"><i class="dot"></i><span data-i18n="cat.article">Makale</span><small>46</small></a>
+    <a class="reveal" href="/tur/biyografi/" style="--c:#5a3b5e"><i class="dot"></i><span data-i18n="cats.biography">Biyografi</span><small>54</small></a>
+    <a class="reveal" href="/tur/ceviri/" style="--c:#2f5f5c"><i class="dot"></i><span data-i18n="cats.translation">Çeviri</span><small>64</small></a>
     <a class="reveal" href="/tur/roportaj/" style="--c:#8a4a2a"><i class="dot"></i><span data-i18n="cat.interview">Röportaj</span><small>20</small></a>
-    <a class="reveal" href="/tur/sanat/" style="--c:#6f7f6a"><i class="dot"></i><span data-i18n="cats.art">Sanat</span><small>147</small></a>
+    <a class="reveal" href="/tur/sanat/" style="--c:#6f7f6a"><i class="dot"></i><span data-i18n="cats.art">Sanat</span><small>156</small></a>
     <a class="reveal" href="/tur/editorden/" style="--c:#7a6a4a"><i class="dot"></i><span data-i18n="cat.editorial">Editörden</span><small>25</small></a>
-    <a class="reveal" href="/yazilar/" style="--c:#0e0d0b"><i class="dot"></i><span data-i18n="issue.allPieces">Tüm yazılar</span><small>767</small></a>
+    <a class="reveal" href="/yazilar/" style="--c:#0e0d0b"><i class="dot"></i><span data-i18n="issue.allPieces">Tüm yazılar</span><small>817</small></a>
     </div></div>
   </div>
 </section>
@@ -601,7 +607,7 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
     <div class="wheel-copy">
       <p class="eyebrow reveal" data-i18n="wheel.eyebrow">Şans ve edebiyat</p>
       <h2 class="reveal" data-i18n="wheel.title">Helezon'u çevir</h2>
-      <p class="lead reveal" data-i18n="wheel.copy">Şiir, hikâye, deneme, geçmiş sayılar… 767 yazı arasından bugün sana hangisi düşecek?</p>
+      <p class="lead reveal" data-i18n="wheel.copy">Şiir, hikâye, deneme, geçmiş sayılar… <span data-say="yazi">817</span> yazı arasından bugün sana hangisi düşecek?</p>
       <p class="ticker" id="wheelCur">…</p>
       <div class="result" id="wheelResult" aria-live="polite">
         <p class="eyebrow" data-i18n="wheel.result">Bugün sana düşen</p>
@@ -696,7 +702,7 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
         <p class="about reveal" data-i18n="behind.about"></p>
         <div class="facts reveal">
           <span><b data-i18n="facts.since">Since 2021</b></span>
-          <span><b>59</b> <span data-i18n="facts.issues">issues</span></span>
+          <span><b data-say="sayi">63</b> <span data-i18n="facts.issues">issues</span></span>
           <span data-i18n="facts.monthly">Monthly · Online</span>
           <span>ISSN 2995-0953</span>
         </div>
@@ -713,7 +719,7 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="issue-label reveal"><span class="rule"></span><span class="eyebrow" id="issueLabel">Sayı 59 · Eylül 2026</span></div>
+        <div class="issue-label reveal"><span class="rule"></span><span class="eyebrow" id="issueLabel">Sayı 63 · Ocak 2027</span></div>
         <h2 class="reveal" data-i18n="issue.title">Latest Issue</h2>
       </div>
       <p class="sub reveal"><span data-i18n="issue.s1">New stories.</span><span data-i18n="issue.s2">New verses.</span><span data-i18n="issue.s3">New voices.</span></p>
@@ -726,17 +732,17 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
 <section class="featured" id="featured">
   <div class="frame"><img data-parallax src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=2200&q=75&auto=format" alt="" loading="lazy"></div>
   <div class="featured-inner">
+<!-- one-cikan:bas -->
     <div>
-      <p class="eyebrow reveal"><i></i><span data-i18n="featured.label">Featured</span></p>
-      <h2 class="reveal"><span class="kicker">Kendi Cümleleriyle Var Olan Bir Öykücü:</span>Tomris Uyar</h2>
+      <p class="eyebrow reveal"><i></i><span data-i18n="featured.label">Öne çıkan</span></p>
+      <h2 class="reveal" lang="tr"><span class="kicker">Divan Şiirinde Kış:</span>Şitaiyye ve Berfiyye Geleneği</h2>
     </div>
     <div class="featured-desc">
-      <p class="verse reveal" data-i18n="featured.d1">More than a muse.</p>
-      <p class="verse reveal" data-i18n="featured.d2">With her own language, her own world and her own sentences,</p>
-      <p class="verse reveal" data-i18n="featured.d3">one of the unforgettable voices of Turkish short fiction.</p>
-      <p class="author reveal">Hızır İlyasoğlu · <span data-i18n="cats.biography">Biography</span></p>
-      <a class="btn reveal" href="/yazi/kendi-cumleleriyle-var-olan-bir-oykucu-tomris-uyar-hizir-ilyasoglu/" data-i18n="featured.cta">Read story</a>
+      <p class="verse reveal" lang="tr">Divan şiirinde bir kasidenin ilk beyitlerini okurken kendimizi ansızın bir bahçede bulabiliriz. Şair, birazdan adını anıp öveceği kişiyi bir süre bekletir; önce havadan sudan konuşur. Üstelik bazen…</p>
+      <p class="imza reveal">Seher Sağlam · <span data-i18n="cat.article">Makale</span></p>
+      <a class="btn reveal" href="/yazi/divan-siirinde-kis-sitaiyye-ve-berfiyye-gelenegi/" data-i18n="featured.cta">Yazıyı oku</a>
     </div>
+<!-- one-cikan:son -->
   </div>
 </section>
 
@@ -745,15 +751,17 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
   <div class="wrap">
     <p class="eyebrow reveal"><i></i><span data-i18n="poetry.eyebrow">From this issue</span></p>
     <h2 class="reveal" data-i18n="poetry.title">The Voice of Poetry</h2>
+<!-- siir:bas -->
     <div class="verses" id="verses" lang="tr">
-      <p class="verse-line">Nicedir uzak düştüm yollarına,</p>
-      <p class="verse-line b">Hasretin serpilir rüyalarıma.</p>
-      <p class="verse-line">Erguvanlar Rumeli’yi kucaklarken</p>
-      <p class="verse-line b">İstanbul, beni de hatırla!</p>
-      <p class="verse-line">Çocukların şen sesleri yankılanır sokaklarda,</p>
-      <p class="verse-line">Güneş süzülür Kilyos’ta, Florya’da.</p>
+      <p class="verse-line">Seni sevdim.</p>
+      <p class="verse-line b">Ama sen bir sabah</p>
+      <p class="verse-line">çoraplarını yanlış renkte giyip gittin.</p>
+      <p class="verse-line b">Evren bunu</p>
+      <p class="verse-line">“kabul edilebilir bir yokluk” saydı.</p>
+      <p class="verse-line">Her gece rüyama geliyorsun.</p>
     </div>
-    <p class="attribution reveal"><i></i><span><span data-i18n="poetry.from">From the poem</span> <a href="/yazi/istanbul-beni-de-hatirla-zeynep-hafsa-dayi/">İstanbul, Beni de Hatırla!</a> · Zeynep Hafsa Dayı · <span data-i18n="poetry.issue">Issue 59</span></span></p>
+    <p class="attribution reveal"><i></i><span><span data-i18n="poetry.from">Şiirden</span> <a href="/yazi/kavusamayanlar-kulubu/">Kavuşamayanlar Kulübü</a> · Muhammed Karaaslan · <span data-i18n="poetry.issue">63. Sayı</span></span></p>
+<!-- siir:son -->
   </div>
 </section>
 
@@ -771,13 +779,13 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
   <div class="wrap">
     <p class="eyebrow reveal" data-i18n="cats.eyebrow">Explore by form</p>
     <ul class="cat-list" id="catList">
-      <li class="reveal"><a href="/tur/edebiyat/" data-cat="literature"><span data-i18n="cats.literature">Literature</span><small>643</small></a></li>
-      <li class="reveal"><a href="/tur/siir/" data-cat="poetry"><span data-i18n="cats.poetry">Poetry</span><small>266</small></a></li>
-      <li class="reveal"><a href="/tur/hikaye/" data-cat="story"><span data-i18n="cats.stories">Stories</span><small>69</small></a></li>
-      <li class="reveal"><a href="/tur/deneme/" data-cat="essay"><span data-i18n="cats.essays">Essays</span><small>68</small></a></li>
-      <li class="reveal"><a href="/tur/biyografi/" data-cat="biography"><span data-i18n="cats.biography">Biography</span><small>53</small></a></li>
-      <li class="reveal"><a href="/tur/ceviri/" data-cat="translation"><span data-i18n="cats.translation">Translation</span><small>58</small></a></li>
-      <li class="reveal"><a href="/tur/sanat/" data-cat="art"><span data-i18n="cats.art">Art</span><small>157</small></a></li>
+      <li class="reveal"><a href="/tur/edebiyat/" data-cat="literature"><span data-i18n="cats.literature">Literature</span><small>619</small></a></li>
+      <li class="reveal"><a href="/tur/siir/" data-cat="poetry"><span data-i18n="cats.poetry">Poetry</span><small>288</small></a></li>
+      <li class="reveal"><a href="/tur/hikaye/" data-cat="story"><span data-i18n="cats.stories">Stories</span><small>76</small></a></li>
+      <li class="reveal"><a href="/tur/deneme/" data-cat="essay"><span data-i18n="cats.essays">Essays</span><small>78</small></a></li>
+      <li class="reveal"><a href="/tur/biyografi/" data-cat="biography"><span data-i18n="cats.biography">Biography</span><small>54</small></a></li>
+      <li class="reveal"><a href="/tur/ceviri/" data-cat="translation"><span data-i18n="cats.translation">Translation</span><small>64</small></a></li>
+      <li class="reveal"><a href="/tur/sanat/" data-cat="art"><span data-i18n="cats.art">Art</span><small>156</small></a></li>
     </ul>
   </div>
 </section>
@@ -894,36 +902,79 @@ html[dir="rtl"] .wheel-hint{letter-spacing:0}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 /* =====================================================================
-   HELEZON — content pulled from helezondergisi.com (Issue 59, Sept 2026)
+   HELEZON — "son-sayi" blokları _build/build.js tarafından her üretimde yeniden yazılır
    ===================================================================== */
 const SITE = 'https://helezondergisi.com/';
 const Y = '/yazi/';
+/* son-sayi:bas */
+const SON = {"n":63,"y":2027,"m":1,"yazi":817,"yazilar":{"erdalkaraman":{"t":"Hayırlı Vakitler!","u":"/yazi/hayirli-vakitler-erdal-karaman/"},"sehersaglam":{"t":"Divan Şiirinde Kış: Şitaiyye ve Berfiyye Geleneği","u":"/yazi/divan-siirinde-kis-sitaiyye-ve-berfiyye-gelenegi/"},"doganyucel":{"t":"Yazmak ya da Yazmamak","u":"/yazi/yazmak-ya-da-yazmamak/"},"hizirilyasoglu":{"t":"Kâtip Çelebi: Osmanlı’nın Dünyaya Açılan Penceresi","u":"/yazi/katip-celebi-osmanlinin-dunyaya-acilan-penceresi-hizir-ilyasoglu/"},"tahsinikelam":{"t":"Yalın","u":"/yazi/yalin/"},"ibrahimturkhan":{"t":"Yağmur Ol!","u":"/yazi/yagmur-ol/"},"durduozan":{"t":"İğde Kokusu","u":"/yazi/igde-kokusu-durdu-ozan/"},"emreozan":{"t":"Sıcak, Çok Sıcak!","u":"/yazi/sicak-cok-sicak-emre-ozan/"},"semihyilmaz":{"t":"Bir Küçük Mezar","u":"/yazi/bir-kucuk-mezar-semih-yilmaz/"},"ferideakdag":{"t":"İstanbullu","u":"/yazi/istanbullu-feride-akdag/"},"aslangumus":{"t":"Kara Kedi","u":"/yazi/kara-kedi-aslan-gumus/"},"aysebecene":{"t":"Vav’lı Akkase","u":"/yazi/vavli-akkase-ayse-becene/"},"aysegulakdas":{"t":"Bir Çift Karanfil","u":"/yazi/bir-cift-karanfil-aysegul-akdas/"},"elifaltintas":{"t":"Sıfırda Kal","u":"/yazi/sifirda-kal-elif-altintas/"},"emilyyaramis":{"t":"Şiirin Müdavimleri","u":"/yazi/siirin-mudavimleri-emily-yaramis/"},"euygur":{"t":"Puşkin’in Sanatı Üzerine","u":"/yazi/puskinin-sanati-uzerine-emin-osman-uygur/"},"meryemtunca":{"t":"Helezon Dört Yaşında","u":"/yazi/helezon-dort-yasinda-meryam-tunca/"},"talhaercevikbas":{"t":"Zifiri Beyaz Ayaz","u":"/yazi/zifiri-beyaz-ayaz-talha-ercevikbas/"},"zebunnisoasrorova":{"t":"Kadın Olmak","u":"/yazi/kadin-olmak-zebunniso-asrorova/"}}};
 const ARTICLES = [
- {k:'a1',t:'Kendi Cümleleriyle Var Olan Bir Öykücü: Tomris Uyar',a:'Hızır İlyasoğlu',c:'biography',u:Y+'kendi-cumleleriyle-var-olan-bir-oykucu-tomris-uyar-hizir-ilyasoglu/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/biyografi-tomris-uyar-1024x640.png',ex:'Tomris Uyar, Türk öykücülüğünün en güçlü kalemlerinden biri olmasının yanı sıra, zarafeti, entelektüel derinliği ve özgür ruhuyla İkinci Yeni şiirinin büyük şairlerine ilham veren bir öykü yazarıdır.',tt:{en:'A Storyteller Who Exists Through Her Own Words: Tomris Uyar',de:'Eine Erzählerin, die durch ihre eigenen Worte existiert: Tomris Uyar',fr:'Une conteuse qui existe par ses propres mots : Tomris Uyar',ar:'قاصّة توجد بكلماتها هي: تومريس أويار',es:'Una narradora que existe a través de sus propias palabras: Tomris Uyar',ru:'Рассказчица, существующая в собственных словах: Томрис Уяр'}},
- {k:'a2',t:'One Trick Pony',a:'Ferit Can',c:'essay',u:Y+'one-trick-pony-ferit-can/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/deneme-one-trick-1024x640.png',ex:'Paul Simon’ın “One Trick Pony” diye bir şarkısı var. İngilizcede “Tek numarası olan midilli” demek…'},
- {k:'a3',t:'ҮМҮТ ЖАНА ЖАЛБЫРАК',a:'Айгүл Тоголокова · Aygül Togolokova',c:'translation',u:Y+'p357966-umut-jana-jalbyrak/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/ceviri-siir-umut-ve-yaprak-1024x640.png',tr:'İbrahim Türkhan',tt:{tr:'Umut ve Yaprak',en:'Hope and the Leaf',de:'Die Hoffnung und das Blatt',fr:'L’espoir et la feuille',ar:'الأمل والورقة',es:'La esperanza y la hoja',ru:'Надежда и лист'}},
- {k:'a4',t:'Mahrumiyetin Çocukları',a:'Eyüp Karadağ',c:'story',u:Y+'mahrumiyetin-cocuklari-eyup-karadag/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/hikaye-mahrumiyetin-cocuklari-1024x640.png',ex:'Sarı saçları irsî değil, uzun yaz günlerini güneş altında geçirmesinin sonucuydu.',tt:{en:'Children of Deprivation',de:'Kinder der Entbehrung',fr:'Les enfants du dénuement',ar:'أبناء الحرمان',es:'Los hijos de la carencia',ru:'Дети лишений'}},
- {k:'a5',t:'Bir Yüzük Kadar Küçük, Bir Ömür Kadar Büyük',a:'Metin Güneş',c:'essay',u:Y+'bir-yuzuk-kadar-kucuk-bir-omur-kadar-buyuk-metin-gunes/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/deneme-bir-yuzuk-kadar-1024x640.png',ex:'Hayatımızdaki en büyük yolculuklar, çoğu zaman fark edilmeyecek kadar küçük bir başlangıca sahiptir.',tt:{en:'As Small as a Ring, As Great as a Lifetime',de:'So klein wie ein Ring, so groß wie ein Leben',fr:'Petit comme une bague, grand comme une vie',ar:'صغير كخاتم، كبير كعمر',es:'Tan pequeño como un anillo, tan grande como una vida',ru:'Маленький, как кольцо, большой, как жизнь'}},
- {k:'a6',t:'Kaderin Selam Bahçesinden',a:'Ziya Paşa Akyürek',c:'poetry',u:Y+'kaderin-selam-bahcesinden-ziya-pasa-akyurek/',img:'https://helezondergisi.com/wp-content/uploads/2026/09/siir-kaderin-selam-bahcesi-1024x640.png',tt:{en:'From the Garden of Fate’s Greeting',de:'Aus dem Garten des Schicksalsgrußes',fr:'Du jardin du salut du destin',ar:'من حديقة تحية القدر',es:'Del jardín del saludo del destino',ru:'Из сада приветствия судьбы'}},
- {k:'a7',t:'Eylül',a:'Tahsîn-i Kelâm',c:'poetry',u:Y+'eylul-tahsin-i-kelam/'},
- {k:'a8',t:'Kelimelerin Ne Suçu Var?',a:'Erdal Karaman',c:'article',u:Y+'kelimelerin-ne-sucu-var-erdal-karaman/'},
- {k:'a9',t:'İstanbul, Beni de Hatırla!',a:'Zeynep Hafsa Dayı',c:'poetry',u:Y+'istanbul-beni-de-hatirla-zeynep-hafsa-dayi/'},
- {k:'a10',t:'Divan Şairlerinin Meslekleri',a:'Seher Sağlam',c:'article',u:Y+'divan-sairlerinin-meslekleri-seher-saglam/'},
- {k:'a11',t:'Güz Ayazı',a:'Doğan Tavürün',c:'poetry',u:Y+'guz-ayazi-dogan-tavurun/'},
- {k:'a12',t:'Yudum',a:'Sena Özden',c:'photo',u:Y+'yudum-sena-ozden/'}
+ {"t":"Akşam Kızılında","a":"Joseph von Eichendorff","c":"poetry","u":"/yazi/aksam-kizilinda/","ex":"Seninle el ele geçtik, Kâh dertten kâh sevinçten. Şimdi dinleniyoruz seyrimizden, Sessiz sakin kırların tepesinde. Vadiler eğiyor boynunu, Hava…"},
+ {"t":"Aybek","a":"Erbol Canıbekov","c":"story","u":"/yazi/aybek/","ex":"Sonbaharın son günlerinden biriydi. Dağların zirveleri bembeyaz karla kaplanmış, ovaya doğru soğuk bir rüzgâr esiyordu. Köyün kenarındaki eski bir…"},
+ {"t":"Divan Şiirinde Kış: Şitaiyye ve Berfiyye Geleneği","a":"Seher Sağlam","c":"article","u":"/yazi/divan-siirinde-kis-sitaiyye-ve-berfiyye-gelenegi/","ex":"Divan şiirinde bir kasidenin ilk beyitlerini okurken kendimizi ansızın bir bahçede bulabiliriz. Şair, birazdan adını anıp öveceği kişiyi bir süre…"},
+ {"t":"Dostluğa Ne Zaman Saat Koyduk?","a":"Nurettin Sarıaslan","c":"essay","u":"/yazi/dostluga-ne-zaman-saat-koyduk/","ex":"Bir zamanlar kapılarımızın zili vardı ama saatleri yoktu. Akşamın sekiziymiş, gecenin onuymuş… Pek düşünülmezdi. Birden kapı çalardı. İçeriden biri…"},
+ {"t":"allora","a":"Nihat M.","c":"poetry","u":"/yazi/allora/","ex":"uzanıyoruz göğe doğru / ben ve ağaçlar"},
+ {"t":"Artık Geç Sokağımdan","a":"Çiçek Eren","c":"poetry","u":"/yazi/artik-gec-sokagimdan/"},
+ {"t":"Edâkâr","a":"Mehmet Bozdağ","c":"art","u":"/yazi/edakar/"},
+ {"t":"İçimdeki Fırtına ve Kendi Şifam","a":"İlknur Ekinci","c":"essay","u":"/yazi/icimdeki-firtina-ve-kendi-sifam/"},
+ {"t":"Kavuşamayanlar Kulübü","a":"Muhammed Karaaslan","c":"poetry","u":"/yazi/kavusamayanlar-kulubu/"},
+ {"t":"Kukla","a":"Adem Yağmur","c":"story","u":"/yazi/kukla/"},
+ {"t":"Yalın","a":"Tahsîn-i Kelâm","c":"poetry","u":"/yazi/yalin/"},
+ {"t":"Yoksa…","a":"Metin Güneş","c":"story","u":"/yazi/yoksa/"}
 ];
+const COVERS = [
+  {"n":62,"y":2026,"m":12,"img":"https://helezondergisi.com/wp-content/uploads/2026/12/Kapak-kasim-2026-_-61-1024x640.png","url":"/sayi/62/"},
+  {"n":61,"y":2026,"m":11,"img":"https://helezondergisi.com/wp-content/uploads/2026/11/helezon-61-kapak-61-sonda-v2-web-yatay-1024x640.png","url":"/sayi/61/"},
+  {"n":60,"y":2026,"m":10,"img":"https://helezondergisi.com/wp-content/uploads/2026/10/1-11-1024x640.png","url":"/sayi/60/"},
+  {"n":59,"y":2026,"m":9,"img":"https://helezondergisi.com/wp-content/uploads/2026/09/1-10-1024x640.png","url":"/sayi/59/"},
+  {"n":58,"y":2026,"m":8,"img":"https://helezondergisi.com/wp-content/uploads/2026/08/Kapak-_-58-agustos-2026-web-helezon-1024x640.png","url":"/sayi/58/"},
+  {"n":57,"y":2026,"m":7,"img":"https://helezondergisi.com/wp-content/uploads/2026/07/IMG-20260702-WA0026-1024x640.jpg","url":"/sayi/57/"},
+  {"n":56,"y":2026,"m":6,"img":"https://helezondergisi.com/wp-content/uploads/2026/06/55-haziran-2026-web-helezon-1-1024x640.png","url":"/sayi/56/"},
+  {"n":55,"y":2026,"m":5,"img":"https://helezondergisi.com/wp-content/uploads/2026/05/kapak-6-1024x640.png","url":"/sayi/55/"},
+  {"n":54,"y":2026,"m":4,"img":"https://helezondergisi.com/wp-content/uploads/2026/04/Helezon-Dergisi-Web-Nisan-54.-Sayi-kapak--1024x640.png","url":"/sayi/54/"},
+  {"n":53,"y":2026,"m":3,"img":"https://helezondergisi.com/wp-content/uploads/2026/03/1-6-1024x640.png","url":"/sayi/53/"},
+  {"n":52,"y":2026,"m":2,"img":"https://helezondergisi.com/wp-content/uploads/2026/02/helezon-52-subat-kapak-2026-web1-1024x640.png","url":"/sayi/52/"},
+  {"n":51,"y":2026,"m":1,"img":"https://helezondergisi.com/wp-content/uploads/2026/01/kapak-ocak-2026-1024x640.png","url":"/sayi/51/"},
+  {"n":50,"y":2025,"m":12,"img":"https://helezondergisi.com/wp-content/uploads/2025/12/kapakk-1024x576.png","url":"/sayi/50/"},
+  {"n":49,"y":2025,"m":11,"img":"https://helezondergisi.com/wp-content/uploads/2025/11/Kapak-5-1024x576.png","url":"/sayi/49/"},
+  {"n":48,"y":2025,"m":10,"img":"https://helezondergisi.com/wp-content/uploads/2025/10/1-4-1024x640.png","url":"/sayi/48/"},
+  {"n":47,"y":2025,"m":9,"img":"https://helezondergisi.com/wp-content/uploads/2025/09/46-eylul-2025-helezon-web-1024x640.png","url":"/sayi/47/"},
+  {"n":46,"y":2025,"m":8,"img":"https://helezondergisi.com/wp-content/uploads/2025/08/1-3-1024x640.png","url":"/sayi/46/"},
+  {"n":45,"y":2025,"m":7,"img":"https://helezondergisi.com/wp-content/uploads/2025/07/1-2-1024x640.png","url":"/sayi/45/"},
+  {"n":44,"y":2025,"m":6,"img":"https://helezondergisi.com/wp-content/uploads/2025/06/helezon-44-web-haziran-2025-kapak-1024x640.png","url":"/sayi/44/"},
+  {"n":43,"y":2025,"m":5,"img":"https://helezondergisi.com/wp-content/uploads/2025/05/helezon-mayis-2025-1024x640.png","url":"/sayi/43/"},
+  {"n":42,"y":2025,"m":4,"img":"https://helezondergisi.com/wp-content/uploads/2025/04/helezon-42-web-nisan-2025-Kopyasi-1024x640.png","url":"/sayi/42/"},
+  {"n":41,"y":2025,"m":3,"img":"https://helezondergisi.com/wp-content/uploads/2025/03/helezon-41-web-mart-2025-2-1024x640.png","url":"/sayi/41/"},
+  {"n":40,"y":2025,"m":2,"img":"https://helezondergisi.com/wp-content/uploads/2025/02/helezon-40-web-subat-2025-1024x640.png","url":"/sayi/40/"},
+  {"n":39,"y":2025,"m":1,"img":"https://helezondergisi.com/wp-content/uploads/2025/01/1-1-1024x640.png","url":"/sayi/39/"},
+  {"n":38,"y":2024,"m":12,"img":"https://helezondergisi.com/wp-content/uploads/2024/12/helezon-38-web-1-1024x640.png","url":"/sayi/38/"},
+  {"n":37,"y":2024,"m":11,"img":"https://helezondergisi.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-01-at-12.01.07-1024x640.jpeg","url":"/sayi/37/"},
+  {"n":36,"y":2024,"m":10,"img":"https://helezondergisi.com/wp-content/uploads/2024/10/1-1024x640.png","url":"/sayi/36/"},
+  {"n":35,"y":2024,"m":9,"img":"https://helezondergisi.com/wp-content/uploads/2024/09/helezon-35-web-1024x640.png","url":"/sayi/35/"},
+  {"n":34,"y":2024,"m":8,"img":"https://helezondergisi.com/wp-content/uploads/2024/08/10-1024x640.png","url":"/sayi/34/"},
+  {"n":33,"y":2024,"m":7,"img":"https://helezondergisi.com/wp-content/uploads/2024/07/kapak-4-1024x640.png","url":"/sayi/33/"},
+  {"n":32,"y":2024,"m":6,"img":"https://helezondergisi.com/wp-content/uploads/2024/06/helezon-32-web-1-1024x640.png","url":"/sayi/32/"},
+  {"n":31,"y":2024,"m":5,"img":"https://helezondergisi.com/wp-content/uploads/2024/04/kapak-3-1024x640.png","url":"/sayi/31/"},
+  {"n":30,"y":2024,"m":4,"img":"https://helezondergisi.com/wp-content/uploads/2024/04/helezon-30-web-1-1024x640.png","url":"/sayi/30/"},
+  {"n":29,"y":2024,"m":3,"img":"https://helezondergisi.com/wp-content/uploads/2024/03/29.-sayi-web-2-1024x640.png","url":"/sayi/29/"},
+  {"n":28,"y":2024,"m":2,"img":"https://helezondergisi.com/wp-content/uploads/2024/02/IMG-20240201-WA0021-1024x640.jpg","url":"/sayi/28/"},
+  {"n":27,"y":2024,"m":1,"img":"https://helezondergisi.com/wp-content/uploads/2024/01/ocak-kapak-1024x640.png","url":"/sayi/27/"},
+  {"n":26,"y":2023,"m":12,"img":"https://helezondergisi.com/wp-content/uploads/2023/11/helezon-web-aralik-1024x640.png","url":"/sayi/26/"},
+  {"n":25,"y":2023,"m":11,"img":"https://helezondergisi.com/wp-content/uploads/2023/11/helezon_1080x675-1024x640.png","url":"/sayi/25/"}
+];
+/* son-sayi:son */
 
 /* Writers listed on helezondergisi.com/yazarlar — roles from the masthead (Künye) */
 const AUTHORS = [
- {n:'Erdal Karaman',s:'erdalkaraman',r:'chief',lead:true,p:{t:'Kelimelerin Ne Suçu Var?',u:Y+'kelimelerin-ne-sucu-var-erdal-karaman/'}},
- {n:'Seher Sağlam',s:'sehersaglam',r:'editor',lead:true,p:{t:'Divan Şairlerinin Meslekleri',u:Y+'divan-sairlerinin-meslekleri-seher-saglam/'}},
- {n:'Doğan Yücel',s:'doganyucel',r:'managing',p:{t:'Dil ve Medeniyet',u:Y+'dil-ve-medeniyet-dogan-yucel/'}},
- {n:'Hızır İlyasoğlu',s:'hizirilyasoglu',r:'writer',p:{t:'Kendi Cümleleriyle Var Olan Bir Öykücü: Tomris Uyar',u:Y+'kendi-cumleleriyle-var-olan-bir-oykucu-tomris-uyar-hizir-ilyasoglu/'}},
- {n:'Tahsin-i Kelam',s:'tahsinikelam',r:'board',p:{t:'Eylül',u:Y+'eylul-tahsin-i-kelam/'}},
- {n:'İbrahim Türkhan',s:'ibrahimturkhan',r:'board',p:{t:'Kırgız Şair ve Edebiyat Araştırmacısı: Omor Sooronov',u:'/yazar/ibrahimturkhan/'}},
- {n:'Durdu Ozan',s:'durduozan',r:'board',p:{t:'İğde Kokusu',u:Y+'igde-kokusu-durdu-ozan/'}},
- {n:'Emre Ozan',s:'emreozan',r:'board',p:{t:'Sıcak, Çok Sıcak!',u:Y+'sicak-cok-sicak-emre-ozan/'}},
- {n:'Semih Yılmaz',s:'semihyilmaz',r:'board',p:{t:'İç Sesin İzinde Bir Anlatı: “Bu Hikâye Tutar Canan”',u:'/yazar/semihyilmaz/'}},
+ {n:'Erdal Karaman',s:'erdalkaraman',r:'chief',lead:true},
+ {n:'Seher Sağlam',s:'sehersaglam',r:'editor',lead:true},
+ {n:'Doğan Yücel',s:'doganyucel',r:'managing'},
+ {n:'Hızır İlyasoğlu',s:'hizirilyasoglu',r:'writer'},
+ {n:'Tahsin-i Kelam',s:'tahsinikelam',r:'board'},
+ {n:'İbrahim Türkhan',s:'ibrahimturkhan',r:'board'},
+ {n:'Durdu Ozan',s:'durduozan',r:'board'},
+ {n:'Emre Ozan',s:'emreozan',r:'board'},
+ {n:'Semih Yılmaz',s:'semihyilmaz',r:'board'},
  {n:'Feride Akdağ',s:'ferideakdag',r:'design'},
  {n:'elif e.ö',s:null,r:'design'},
  {n:'Aslan Gümüş',s:'aslangumus',r:'writer'},
@@ -938,33 +989,6 @@ const AUTHORS = [
  {n:'Helezon Editor',s:'admin',r:'desk'}
 ];
 
-/* Issue posters from helezondergisi.com (issue numbers follow the monthly sequence: no. 59 = Sept 2026) */
-const COVERS = [
-  {n:59,y:2026,m:9,img:"https://helezondergisi.com/wp-content/uploads/2026/09/1-10-1024x640.png",url:"/sayi/59/"},
-  {n:58,y:2026,m:8,img:"https://helezondergisi.com/wp-content/uploads/2026/08/Kapak-_-58-agustos-2026-web-helezon-1024x640.png",url:"/sayi/58/"},
-  {n:57,y:2026,m:7,img:"https://helezondergisi.com/wp-content/uploads/2026/07/IMG-20260702-WA0026-1024x640.jpg",url:"/sayi/57/"},
-  {n:56,y:2026,m:6,img:"https://helezondergisi.com/wp-content/uploads/2026/06/55-haziran-2026-web-helezon-1-1024x640.png",url:"/sayi/56/"},
-  {n:55,y:2026,m:5,img:"https://helezondergisi.com/wp-content/uploads/2026/05/kapak-6-1024x640.png",url:"/sayi/55/"},
-  {n:54,y:2026,m:4,img:"https://helezondergisi.com/wp-content/uploads/2026/04/Helezon-Dergisi-Web-Nisan-54.-Sayi-kapak--1024x640.png",url:"/sayi/54/"},
-  {n:53,y:2026,m:3,img:"https://helezondergisi.com/wp-content/uploads/2026/03/1-6-1024x640.png",url:"/sayi/53/"},
-  {n:52,y:2026,m:2,img:"https://helezondergisi.com/wp-content/uploads/2026/02/helezon-52-subat-kapak-2026-web1-1024x640.png",url:"/sayi/52/"},
-  {n:51,y:2026,m:1,img:"https://helezondergisi.com/wp-content/uploads/2026/01/kapak-ocak-2026-1024x640.png",url:"/sayi/51/"},
-  {n:50,y:2025,m:12,img:"https://helezondergisi.com/wp-content/uploads/2025/12/kapakk-1024x576.png",url:"/sayi/50/"},
-  {n:49,y:2025,m:11,img:"https://helezondergisi.com/wp-content/uploads/2025/11/Kapak-5-1024x576.png",url:"/sayi/49/"},
-  {n:48,y:2025,m:10,img:"https://helezondergisi.com/wp-content/uploads/2025/10/1-4-1024x640.png",url:"/sayi/48/"},
-  {n:47,y:2025,m:9,img:"https://helezondergisi.com/wp-content/uploads/2025/09/46-eylul-2025-helezon-web-1024x640.png",url:"/sayi/47/"},
-  {n:46,y:2025,m:8,img:"https://helezondergisi.com/wp-content/uploads/2025/08/1-3-1024x640.png",url:"/sayi/46/"},
-  {n:45,y:2025,m:7,img:"https://helezondergisi.com/wp-content/uploads/2025/07/1-2-1024x640.png",url:"/sayi/45/"},
-  {n:44,y:2025,m:6,img:"https://helezondergisi.com/wp-content/uploads/2025/06/helezon-44-web-haziran-2025-kapak-1024x640.png",url:"/sayi/44/"},
-  {n:43,y:2025,m:5,img:"https://helezondergisi.com/wp-content/uploads/2025/05/helezon-mayis-2025-1024x640.png",url:"/sayi/43/"},
-  {n:42,y:2025,m:4,img:"https://helezondergisi.com/wp-content/uploads/2025/04/helezon-42-web-nisan-2025-Kopyasi-1024x640.png",url:"/sayi/42/"},
-  {n:41,y:2025,m:3,img:"https://helezondergisi.com/wp-content/uploads/2025/03/helezon-41-web-mart-2025-2-1024x640.png",url:"/sayi/41/"},
-  {n:40,y:2025,m:2,img:"https://helezondergisi.com/wp-content/uploads/2025/02/helezon-40-web-subat-2025-1024x640.png",url:"/sayi/40/"},
-  {n:39,y:2025,m:1,img:"https://helezondergisi.com/wp-content/uploads/2025/01/1-1-1024x640.png",url:"/sayi/39/"},
-  {n:38,y:2024,m:12,img:"https://helezondergisi.com/wp-content/uploads/2024/12/helezon-38-web-1-1024x640.png",url:"/sayi/38/"},
-  {n:37,y:2024,m:11,img:"https://helezondergisi.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-01-at-12.01.07-1024x640.jpeg",url:"/sayi/37/"},
-  {n:26,y:2023,m:12,img:"https://helezondergisi.com/wp-content/uploads/2023/11/helezon-web-aralik-1024x640.png",url:"/sayi/26/"}
-];
 
 /* =====================================================================
    i18n — 7 languages
@@ -975,11 +999,11 @@ tr:{
  hero:{sub:"Edebiyatın içinden bir yolculuk.",meta:"Şiir · Öykü · Deneme · Sanat · Çeviri · Kültür",cta1:"Son sayıyı keşfet",cta2:"Öyküleri oku",scroll:"Kaydır",cueText:"Aşağı in, satır satır"},
  behind:{title:"Sözcüklerin Ardında",l1:"Bir şiirin sessizliğinde,",l2:"bir öykünün satır aralarında,",l3:"bir cümlenin bıraktığı izde...",p:"Helezon, edebiyatın farklı seslerini bir araya getiriyor.",about:"Helezon; sarmal, kıvrımlı biçim demektir: âdeta saat zembereği gibi gittikçe daralan iç içe daireler, dönen ve döndükçe ilerleyen bir çizgi. Böyle bir imajla yola çıkan Helezon, sanat ve edebiyatla ilgili, okumayı ve yazmayı seven herkesi ortak bir platformda buluşturmayı amaçlayan çevrim içi bir edebiyat, kültür ve sanat dergisidir.",cap:"Her cümlenin başladığı yer"},
  facts:{since:"2021'den beri",issues:"sayı",monthly:"Aylık · Çevrim içi"},
- issue:{title:"Son Sayı",s1:"Yeni öyküler.",s2:"Yeni dizeler.",s3:"Yeni sesler.",read:"Oku",no:"Sayı",also:"Bu sayıda ayrıca",transBy:"Çeviren",fullIssue:"59. sayının tamamı",allPieces:"Tüm yazılar · 2021'den beri"},
- cat:{biography:"Biyografi",essay:"Deneme",translation:"Çeviri",story:"Hikâye",poetry:"Şiir",article:"Makale",photo:"Fotoğraf",interview:"Röportaj",art:"Sanat",editorial:"Editörden",sections:"Bölümler"},
- wheel:{"eyebrow":"Şans ve edebiyat","title":"Helezon'u çevir","copy":"Şiir, hikâye, deneme, geçmiş sayılar… 767 yazı arasından bugün sana hangisi düşecek?","spin":"Çevir","stop":"Durdur","again":"Tekrar çevir","result":"Bugün sana düşen","today":"Bugünün şiiri","past":"Geçmiş sayılar","hint":"Çarkı tut, çevir, bırak","drag":"Çarkı tut, çevir, bırak","grab":"Tut"},
- featured:{label:"Öne çıkan",d1:"Bir ilham perisinden fazlası.",d2:"Kendi diliyle, kendi dünyasıyla ve kendi cümleleriyle,",d3:"Türk öykücülüğünün unutulmaz seslerinden biri.",cta:"Yazıyı oku"},
- poetry:{eyebrow:"Bu sayıdan",title:"Şiirin Sesi",from:"Şiirden",issue:"59. Sayı"},
+ issue:{title:"Son Sayı",s1:"Yeni öyküler.",s2:"Yeni dizeler.",s3:"Yeni sesler.",read:"Oku",no:"Sayı",also:"Bu sayıda ayrıca",transBy:"Çeviren",fullIssue:"{sayi}. sayının tamamı",allPieces:"Tüm yazılar · 2021'den beri"},
+ cat:{biography:"Biyografi",essay:"Deneme",translation:"Çeviri",story:"Hikâye",poetry:"Şiir",article:"Makale",photo:"Fotoğraf",interview:"Röportaj",art:"Sanat",editorial:"Editörden",travel:"Gezi",memoir:"Hatıra",letter:"Mektup",sections:"Bölümler"},
+ wheel:{"eyebrow":"Şans ve edebiyat","title":"Helezon'u çevir","copy":"Şiir, hikâye, deneme, geçmiş sayılar… {yazi} yazı arasından bugün sana hangisi düşecek?","spin":"Çevir","stop":"Durdur","again":"Tekrar çevir","result":"Bugün sana düşen","today":"Bugünün şiiri","past":"Geçmiş sayılar","hint":"Çarkı tut, çevir, bırak","drag":"Çarkı tut, çevir, bırak","grab":"Tut"},
+ featured:{label:"Öne çıkan",cta:"Yazıyı oku"},
+ poetry:{eyebrow:"Bu sayıdan",title:"Şiirin Sesi",from:"Şiirden",issue:"{sayi}. Sayı"},
  cats:{eyebrow:"Türlere göre keşfet",literature:"Edebiyat",poetry:"Şiir",stories:"Hikâye",essays:"Deneme",biography:"Biyografi",translation:"Çeviri",art:"Sanat"},
  authors:{title:"Sözcüklerin Ardındaki Sesler",sub:"Helezon'un yazarları ve editörleri",latest:"Son yazısı",view:"Yazıları görüntüle",note:"Yazarların tam listesi helezondergisi.com'da.",all:"Tüm yazarlar"},
  roles:{chief:"Yayın Yönetmeni",editor:"Editör",managing:"Yazı İşleri",design:"Görsel Tasarım ve Sosyal Medya",board:"Yayın Kurulu",desk:"Editörlük",writer:"Yazar"},
@@ -994,11 +1018,11 @@ en:{
  hero:{sub:"A journey through literature.",meta:"Poetry · Stories · Essays · Art · Translation · Culture",cta1:"Explore the latest issue",cta2:"Read stories",scroll:"Scroll",cueText:"Scroll down, line by line"},
  behind:{title:"Behind the Words",l1:"In the silence of a poem,",l2:"between the lines of a story,",l3:"in the trace left by a sentence...",p:"Helezon brings different voices of literature together.",about:"Helezon means a spiral: circles turning inward like a watch spring, a line that advances as it turns. Under that image, Helezon is an online literature, culture and art magazine that brings together everyone who loves reading and writing.",cap:"Where every sentence begins"},
  facts:{since:"Since 2021",issues:"issues",monthly:"Monthly · Online"},
- issue:{title:"Latest Issue",s1:"New stories.",s2:"New verses.",s3:"New voices.",read:"Read",no:"Issue",also:"Also in this issue",transBy:"Translated by",fullIssue:"The full issue 59",allPieces:"All pieces · since 2021"},
- cat:{biography:"Biography",essay:"Essay",translation:"Translation",story:"Story",poetry:"Poetry",article:"Article",photo:"Photography",interview:"Interview",art:"Art",editorial:"Editorial",sections:"Sections"},
- wheel:{"eyebrow":"Chance and literature","title":"Spin the Helezon","copy":"Poems, stories, essays, past issues… which of 767 pieces will fall to you today?","spin":"Spin","stop":"Stop","again":"Spin again","result":"Today's draw for you","today":"Poem of the day","past":"Past issues","hint":"Grab the wheel, spin, let go","drag":"Grab the wheel, spin, let go","grab":"Grab"},
- featured:{label:"Featured",d1:"More than a muse.",d2:"With her own language, her own world and her own sentences,",d3:"one of the unforgettable voices of Turkish short fiction.",cta:"Read story"},
- poetry:{eyebrow:"From this issue",title:"The Voice of Poetry",from:"From the poem",issue:"Issue 59"},
+ issue:{title:"Latest Issue",s1:"New stories.",s2:"New verses.",s3:"New voices.",read:"Read",no:"Issue",also:"Also in this issue",transBy:"Translated by",fullIssue:"The full issue {sayi}",allPieces:"All pieces · since 2021"},
+ cat:{biography:"Biography",essay:"Essay",translation:"Translation",story:"Story",poetry:"Poetry",article:"Article",photo:"Photography",interview:"Interview",art:"Art",editorial:"Editorial",travel:"Travel",memoir:"Memoir",letter:"Letter",sections:"Sections"},
+ wheel:{"eyebrow":"Chance and literature","title":"Spin the Helezon","copy":"Poems, stories, essays, past issues… which of {yazi} pieces will fall to you today?","spin":"Spin","stop":"Stop","again":"Spin again","result":"Today's draw for you","today":"Poem of the day","past":"Past issues","hint":"Grab the wheel, spin, let go","drag":"Grab the wheel, spin, let go","grab":"Grab"},
+ featured:{label:"Featured",cta:"Read story"},
+ poetry:{eyebrow:"From this issue",title:"The Voice of Poetry",from:"From the poem",issue:"Issue {sayi}"},
  cats:{eyebrow:"Explore by form",literature:"Literature",poetry:"Poetry",stories:"Stories",essays:"Essays",biography:"Biography",translation:"Translation",art:"Art"},
  authors:{title:"Voices Behind the Words",sub:"Writers and editors of Helezon",latest:"Latest piece",view:"View articles",note:"The full list of contributors lives on helezondergisi.com.",all:"All writers"},
  roles:{chief:"Editor-in-Chief",editor:"Editor",managing:"Managing Editor",design:"Visual Design & Social Media",board:"Editorial Board",desk:"Editorial Desk",writer:"Writer"},
@@ -1013,11 +1037,11 @@ de:{
  hero:{sub:"Eine Reise durch die Literatur.",meta:"Lyrik · Erzählungen · Essays · Kunst · Übersetzung · Kultur",cta1:"Aktuelle Ausgabe entdecken",cta2:"Erzählungen lesen",scroll:"Scrollen",cueText:"Weiter nach unten, Zeile für Zeile"},
  behind:{title:"Hinter den Worten",l1:"In der Stille eines Gedichts,",l2:"zwischen den Zeilen einer Erzählung,",l3:"in der Spur, die ein Satz hinterlässt...",p:"Helezon bringt die verschiedenen Stimmen der Literatur zusammen.",about:"Helezon bedeutet Spirale: Kreise, die sich wie eine Uhrfeder nach innen winden, eine Linie, die sich drehend voranbewegt. Unter diesem Bild ist Helezon ein Online-Magazin für Literatur, Kultur und Kunst, das alle zusammenbringt, die lesen und schreiben lieben.",cap:"Wo jeder Satz beginnt"},
  facts:{since:"Seit 2021",issues:"Ausgaben",monthly:"Monatlich · Online"},
- issue:{title:"Aktuelle Ausgabe",s1:"Neue Erzählungen.",s2:"Neue Verse.",s3:"Neue Stimmen.",read:"Lesen",no:"Ausgabe",also:"Außerdem in dieser Ausgabe",transBy:"Übersetzt von",fullIssue:"Die ganze Ausgabe 59",allPieces:"Alle Texte · seit 2021"},
- cat:{biography:"Biografie",essay:"Essay",translation:"Übersetzung",story:"Erzählung",poetry:"Lyrik",article:"Artikel",photo:"Fotografie",interview:"Interview",art:"Kunst",editorial:"Editorial",sections:"Rubriken"},
- wheel:{"eyebrow":"Zufall und Literatur","title":"Dreh die Helezon","copy":"Gedichte, Erzählungen, Essays, frühere Ausgaben… welcher von 767 Texten fällt heute dir zu?","spin":"Drehen","stop":"Stopp","again":"Noch einmal","result":"Heute für dich gezogen","today":"Gedicht des Tages","past":"Frühere Ausgaben","hint":"Rad fassen, drehen, loslassen","drag":"Rad fassen, drehen, loslassen","grab":"Greifen"},
- featured:{label:"Im Fokus",d1:"Mehr als eine Muse.",d2:"Mit ihrer eigenen Sprache, ihrer eigenen Welt und ihren eigenen Sätzen,",d3:"eine der unvergesslichen Stimmen der türkischen Kurzprosa.",cta:"Text lesen"},
- poetry:{eyebrow:"Aus dieser Ausgabe",title:"Die Stimme der Lyrik",from:"Aus dem Gedicht",issue:"Ausgabe 59"},
+ issue:{title:"Aktuelle Ausgabe",s1:"Neue Erzählungen.",s2:"Neue Verse.",s3:"Neue Stimmen.",read:"Lesen",no:"Ausgabe",also:"Außerdem in dieser Ausgabe",transBy:"Übersetzt von",fullIssue:"Die ganze Ausgabe {sayi}",allPieces:"Alle Texte · seit 2021"},
+ cat:{biography:"Biografie",essay:"Essay",translation:"Übersetzung",story:"Erzählung",poetry:"Lyrik",article:"Artikel",photo:"Fotografie",interview:"Interview",art:"Kunst",editorial:"Editorial",travel:"Reise",memoir:"Erinnerung",letter:"Brief",sections:"Rubriken"},
+ wheel:{"eyebrow":"Zufall und Literatur","title":"Dreh die Helezon","copy":"Gedichte, Erzählungen, Essays, frühere Ausgaben… welcher von {yazi} Texten fällt heute dir zu?","spin":"Drehen","stop":"Stopp","again":"Noch einmal","result":"Heute für dich gezogen","today":"Gedicht des Tages","past":"Frühere Ausgaben","hint":"Rad fassen, drehen, loslassen","drag":"Rad fassen, drehen, loslassen","grab":"Greifen"},
+ featured:{label:"Im Fokus",cta:"Text lesen"},
+ poetry:{eyebrow:"Aus dieser Ausgabe",title:"Die Stimme der Lyrik",from:"Aus dem Gedicht",issue:"Ausgabe {sayi}"},
  cats:{eyebrow:"Nach Gattung entdecken",literature:"Literatur",poetry:"Lyrik",stories:"Erzählungen",essays:"Essays",biography:"Biografie",translation:"Übersetzung",art:"Kunst"},
  authors:{title:"Stimmen hinter den Worten",sub:"Autor:innen und Redaktion von Helezon",latest:"Neuester Beitrag",view:"Beiträge ansehen",note:"Die vollständige Liste der Autor:innen findet sich auf helezondergisi.com.",all:"Alle Autor:innen"},
  roles:{chief:"Chefredaktion",editor:"Redaktion",managing:"Textredaktion",design:"Visuelles Design & Social Media",board:"Redaktionsbeirat",desk:"Redaktion",writer:"Autor:in"},
@@ -1032,11 +1056,11 @@ fr:{
  hero:{sub:"Un voyage à travers la littérature.",meta:"Poésie · Nouvelles · Essais · Art · Traduction · Culture",cta1:"Découvrir le dernier numéro",cta2:"Lire les nouvelles",scroll:"Défiler",cueText:"Descendez, ligne après ligne"},
  behind:{title:"Derrière les mots",l1:"Dans le silence d’un poème,",l2:"entre les lignes d’une nouvelle,",l3:"dans la trace laissée par une phrase...",p:"Helezon réunit les différentes voix de la littérature.",about:"Helezon signifie spirale : des cercles qui se resserrent comme un ressort de montre, une ligne qui avance en tournant. Sous cette image, Helezon est une revue en ligne de littérature, de culture et d’art qui réunit tous ceux qui aiment lire et écrire.",cap:"Là où chaque phrase commence"},
  facts:{since:"Depuis 2021",issues:"numéros",monthly:"Mensuel · En ligne"},
- issue:{title:"Dernier numéro",s1:"Nouvelles histoires.",s2:"Nouveaux vers.",s3:"Nouvelles voix.",read:"Lire",no:"Numéro",also:"Également dans ce numéro",transBy:"Traduit par",fullIssue:"Le numéro 59 en entier",allPieces:"Tous les textes · depuis 2021"},
- cat:{biography:"Biographie",essay:"Essai",translation:"Traduction",story:"Nouvelle",poetry:"Poésie",article:"Article",photo:"Photographie",interview:"Entretien",art:"Art",editorial:"Éditorial",sections:"Rubriques"},
- wheel:{"eyebrow":"Hasard et littérature","title":"Faites tourner la Helezon","copy":"Poèmes, nouvelles, essais, anciens numéros… lequel des 767 textes vous reviendra aujourd'hui ?","spin":"Tourner","stop":"Stop","again":"Encore une fois","result":"Ce qui vous revient aujourd'hui","today":"Le poème du jour","past":"Anciens numéros","hint":"Saisissez la roue, tournez, lâchez","drag":"Saisissez la roue, tournez, lâchez","grab":"Saisir"},
- featured:{label:"À la une",d1:"Plus qu’une muse.",d2:"Avec sa propre langue, son propre monde et ses propres phrases,",d3:"l’une des voix inoubliables de la nouvelle turque.",cta:"Lire l’article"},
- poetry:{eyebrow:"Dans ce numéro",title:"La voix de la poésie",from:"Extrait du poème",issue:"Numéro 59"},
+ issue:{title:"Dernier numéro",s1:"Nouvelles histoires.",s2:"Nouveaux vers.",s3:"Nouvelles voix.",read:"Lire",no:"Numéro",also:"Également dans ce numéro",transBy:"Traduit par",fullIssue:"Le numéro {sayi} en entier",allPieces:"Tous les textes · depuis 2021"},
+ cat:{biography:"Biographie",essay:"Essai",translation:"Traduction",story:"Nouvelle",poetry:"Poésie",article:"Article",photo:"Photographie",interview:"Entretien",art:"Art",editorial:"Éditorial",travel:"Voyage",memoir:"Souvenir",letter:"Lettre",sections:"Rubriques"},
+ wheel:{"eyebrow":"Hasard et littérature","title":"Faites tourner la Helezon","copy":"Poèmes, nouvelles, essais, anciens numéros… lequel des {yazi} textes vous reviendra aujourd'hui ?","spin":"Tourner","stop":"Stop","again":"Encore une fois","result":"Ce qui vous revient aujourd'hui","today":"Le poème du jour","past":"Anciens numéros","hint":"Saisissez la roue, tournez, lâchez","drag":"Saisissez la roue, tournez, lâchez","grab":"Saisir"},
+ featured:{label:"À la une",cta:"Lire l’article"},
+ poetry:{eyebrow:"Dans ce numéro",title:"La voix de la poésie",from:"Extrait du poème",issue:"Numéro {sayi}"},
  cats:{eyebrow:"Explorer par genre",literature:"Littérature",poetry:"Poésie",stories:"Nouvelles",essays:"Essais",biography:"Biographie",translation:"Traduction",art:"Art"},
  authors:{title:"Les voix derrière les mots",sub:"Auteurs et rédaction de Helezon",latest:"Dernier texte",view:"Voir les articles",note:"La liste complète des auteurs se trouve sur helezondergisi.com.",all:"Tous les auteurs"},
  roles:{chief:"Direction de la publication",editor:"Rédaction en chef",managing:"Secrétariat de rédaction",design:"Design visuel & réseaux sociaux",board:"Comité de rédaction",desk:"Rédaction",writer:"Auteur·e"},
@@ -1051,11 +1075,11 @@ ar:{
  hero:{sub:"رحلة عبر الأدب.",meta:"شعر · قصص · مقالات · فن · ترجمة · ثقافة",cta1:"اكتشف العدد الأخير",cta2:"اقرأ القصص",scroll:"مرّر",cueText:"انزل، سطرًا سطرًا"},
  behind:{title:"خلف الكلمات",l1:"في صمت قصيدة،",l2:"بين سطور قصة،",l3:"في الأثر الذي تتركه جملة...",p:"هليزون تجمع أصوات الأدب المختلفة معًا.",about:"هليزون تعني الحلزون: دوائر تلتف إلى الداخل كزنبرك الساعة، وخط يتقدم كلما دار. تحت هذه الصورة، هليزون مجلة إلكترونية للأدب والثقافة والفن تجمع كل من يحب القراءة والكتابة.",cap:"حيث تبدأ كل جملة"},
  facts:{since:"منذ 2021",issues:"عددًا",monthly:"شهرية · إلكترونية"},
- issue:{title:"العدد الأخير",s1:"قصص جديدة.",s2:"أبيات جديدة.",s3:"أصوات جديدة.",read:"اقرأ",no:"العدد",also:"في هذا العدد أيضًا",transBy:"ترجمة",fullIssue:"العدد 59 كاملًا",allPieces:"كل النصوص · منذ 2021"},
- cat:{biography:"سيرة",essay:"مقال أدبي",translation:"ترجمة",story:"قصة",poetry:"شعر",article:"مقالة",photo:"تصوير",interview:"حوار",art:"فن",editorial:"كلمة التحرير",sections:"الأقسام"},
- wheel:{"eyebrow":"الحظ والأدب","title":"أدِر الهليزون","copy":"قصائد وقصص ومقالات وأعداد سابقة… أي نص من بين 767 سيكون من نصيبك اليوم؟","spin":"أدِر","stop":"قف","again":"أدِر مجددًا","result":"من نصيبك اليوم","today":"قصيدة اليوم","past":"أعداد سابقة","hint":"أمسك العجلة، أدِر، اترك","drag":"أمسك العجلة، أدِر، اترك","grab":"أمسك"},
- featured:{label:"مختارات",d1:"أكثر من مُلهِمة.",d2:"بلغتها وعالمها وجملها الخاصة،",d3:"واحدة من الأصوات التي لا تُنسى في القصة التركية القصيرة.",cta:"اقرأ النص"},
- poetry:{eyebrow:"من هذا العدد",title:"صوت الشعر",from:"من قصيدة",issue:"العدد 59"},
+ issue:{title:"العدد الأخير",s1:"قصص جديدة.",s2:"أبيات جديدة.",s3:"أصوات جديدة.",read:"اقرأ",no:"العدد",also:"في هذا العدد أيضًا",transBy:"ترجمة",fullIssue:"العدد {sayi} كاملًا",allPieces:"كل النصوص · منذ 2021"},
+ cat:{biography:"سيرة",essay:"مقال أدبي",translation:"ترجمة",story:"قصة",poetry:"شعر",article:"مقالة",photo:"تصوير",interview:"حوار",art:"فن",editorial:"كلمة التحرير",travel:"رحلات",memoir:"ذكريات",letter:"رسالة",sections:"الأقسام"},
+ wheel:{"eyebrow":"الحظ والأدب","title":"أدِر الهليزون","copy":"قصائد وقصص ومقالات وأعداد سابقة… أي نص من بين {yazi} سيكون من نصيبك اليوم؟","spin":"أدِر","stop":"قف","again":"أدِر مجددًا","result":"من نصيبك اليوم","today":"قصيدة اليوم","past":"أعداد سابقة","hint":"أمسك العجلة، أدِر، اترك","drag":"أمسك العجلة، أدِر، اترك","grab":"أمسك"},
+ featured:{label:"مختارات",cta:"اقرأ النص"},
+ poetry:{eyebrow:"من هذا العدد",title:"صوت الشعر",from:"من قصيدة",issue:"العدد {sayi}"},
  cats:{eyebrow:"استكشف حسب النوع",literature:"الأدب",poetry:"الشعر",stories:"القصص",essays:"المقالات",biography:"السيرة",translation:"الترجمة",art:"الفن"},
  authors:{title:"الأصوات خلف الكلمات",sub:"كتّاب هليزون ومحرروها",latest:"آخر نص",view:"عرض المقالات",note:"القائمة الكاملة للكتّاب على helezondergisi.com.",all:"جميع الكتّاب"},
  roles:{chief:"إدارة التحرير",editor:"التحرير",managing:"سكرتارية التحرير",design:"التصميم البصري ووسائل التواصل",board:"هيئة التحرير",desk:"فريق التحرير",writer:"كاتب/ة"},
@@ -1070,11 +1094,11 @@ es:{
  hero:{sub:"Un viaje a través de la literatura.",meta:"Poesía · Relatos · Ensayos · Arte · Traducción · Cultura",cta1:"Explorar el último número",cta2:"Leer relatos",scroll:"Desplázate",cueText:"Baja, línea a línea"},
  behind:{title:"Detrás de las palabras",l1:"En el silencio de un poema,",l2:"entre las líneas de un relato,",l3:"en la huella que deja una frase...",p:"Helezon reúne las distintas voces de la literatura.",about:"Helezon significa espiral: círculos que se cierran hacia dentro como el muelle de un reloj, una línea que avanza mientras gira. Bajo esa imagen, Helezon es una revista en línea de literatura, cultura y arte que reúne a quienes aman leer y escribir.",cap:"Donde empieza cada frase"},
  facts:{since:"Desde 2021",issues:"números",monthly:"Mensual · En línea"},
- issue:{title:"Último número",s1:"Nuevos relatos.",s2:"Nuevos versos.",s3:"Nuevas voces.",read:"Leer",no:"Número",also:"También en este número",transBy:"Traducido por",fullIssue:"El número 59 completo",allPieces:"Todos los textos · desde 2021"},
- cat:{biography:"Biografía",essay:"Ensayo",translation:"Traducción",story:"Relato",poetry:"Poesía",article:"Artículo",photo:"Fotografía",interview:"Entrevista",art:"Arte",editorial:"Editorial",sections:"Secciones"},
- wheel:{"eyebrow":"Azar y literatura","title":"Gira la Helezon","copy":"Poemas, relatos, ensayos, números pasados… ¿cuál de los 767 textos te tocará hoy?","spin":"Girar","stop":"Parar","again":"Girar de nuevo","result":"Lo que te toca hoy","today":"El poema del día","past":"Números pasados","hint":"Agarra la rueda, gira, suelta","drag":"Agarra la rueda, gira, suelta","grab":"Agarra"},
- featured:{label:"Destacado",d1:"Más que una musa.",d2:"Con su propia lengua, su propio mundo y sus propias frases,",d3:"una de las voces inolvidables del cuento turco.",cta:"Leer el texto"},
- poetry:{eyebrow:"De este número",title:"La voz de la poesía",from:"Del poema",issue:"Número 59"},
+ issue:{title:"Último número",s1:"Nuevos relatos.",s2:"Nuevos versos.",s3:"Nuevas voces.",read:"Leer",no:"Número",also:"También en este número",transBy:"Traducido por",fullIssue:"El número {sayi} completo",allPieces:"Todos los textos · desde 2021"},
+ cat:{biography:"Biografía",essay:"Ensayo",translation:"Traducción",story:"Relato",poetry:"Poesía",article:"Artículo",photo:"Fotografía",interview:"Entrevista",art:"Arte",editorial:"Editorial",travel:"Viaje",memoir:"Memoria",letter:"Carta",sections:"Secciones"},
+ wheel:{"eyebrow":"Azar y literatura","title":"Gira la Helezon","copy":"Poemas, relatos, ensayos, números pasados… ¿cuál de los {yazi} textos te tocará hoy?","spin":"Girar","stop":"Parar","again":"Girar de nuevo","result":"Lo que te toca hoy","today":"El poema del día","past":"Números pasados","hint":"Agarra la rueda, gira, suelta","drag":"Agarra la rueda, gira, suelta","grab":"Agarra"},
+ featured:{label:"Destacado",cta:"Leer el texto"},
+ poetry:{eyebrow:"De este número",title:"La voz de la poesía",from:"Del poema",issue:"Número {sayi}"},
  cats:{eyebrow:"Explorar por género",literature:"Literatura",poetry:"Poesía",stories:"Relatos",essays:"Ensayos",biography:"Biografía",translation:"Traducción",art:"Arte"},
  authors:{title:"Voces detrás de las palabras",sub:"Autores y editores de Helezon",latest:"Último texto",view:"Ver artículos",note:"La lista completa de autores está en helezondergisi.com.",all:"Todos los autores"},
  roles:{chief:"Dirección editorial",editor:"Edición",managing:"Redacción",design:"Diseño visual y redes sociales",board:"Consejo editorial",desk:"Equipo editorial",writer:"Autor/a"},
@@ -1089,11 +1113,11 @@ ru:{
  hero:{sub:"Путешествие сквозь литературу.",meta:"Поэзия · Рассказы · Эссе · Искусство · Перевод · Культура",cta1:"Открыть последний номер",cta2:"Читать рассказы",scroll:"Листайте",cueText:"Листайте вниз, строка за строкой"},
  behind:{title:"За словами",l1:"В тишине стихотворения,",l2:"между строк рассказа,",l3:"в следе, оставленном фразой...",p:"Helezon объединяет разные голоса литературы.",about:"Helezon означает спираль: круги, сужающиеся внутрь, как пружина часов, линия, что движется вперёд, пока вращается. Под этим образом Helezon — онлайн-журнал литературы, культуры и искусства, объединяющий всех, кто любит читать и писать.",cap:"Там, где начинается каждая фраза"},
  facts:{since:"С 2021 года",issues:"номеров",monthly:"Ежемесячно · Онлайн"},
- issue:{title:"Последний номер",s1:"Новые рассказы.",s2:"Новые строки.",s3:"Новые голоса.",read:"Читать",no:"Номер",also:"Также в этом номере",transBy:"Перевод",fullIssue:"Весь номер 59",allPieces:"Все тексты · с 2021 года"},
- cat:{biography:"Биография",essay:"Эссе",translation:"Перевод",story:"Рассказ",poetry:"Поэзия",article:"Статья",photo:"Фотография",interview:"Интервью",art:"Искусство",editorial:"От редакции",sections:"Разделы"},
- wheel:{"eyebrow":"Случай и литература","title":"Крутите Helezon","copy":"Стихи, рассказы, эссе, прошлые номера… какой из 767 текстов выпадет вам сегодня?","spin":"Крутить","stop":"Стоп","again":"Ещё раз","result":"Выпало вам сегодня","today":"Стихотворение дня","past":"Прошлые номера","hint":"Возьмитесь за колесо, крутите, отпустите","drag":"Возьмитесь за колесо, крутите, отпустите","grab":"Держи"},
- featured:{label:"Главное",d1:"Больше, чем муза.",d2:"Со своим языком, своим миром и своими фразами —",d3:"один из незабываемых голосов турецкого рассказа.",cta:"Читать текст"},
- poetry:{eyebrow:"Из этого номера",title:"Голос поэзии",from:"Из стихотворения",issue:"Номер 59"},
+ issue:{title:"Последний номер",s1:"Новые рассказы.",s2:"Новые строки.",s3:"Новые голоса.",read:"Читать",no:"Номер",also:"Также в этом номере",transBy:"Перевод",fullIssue:"Весь номер {sayi}",allPieces:"Все тексты · с 2021 года"},
+ cat:{biography:"Биография",essay:"Эссе",translation:"Перевод",story:"Рассказ",poetry:"Поэзия",article:"Статья",photo:"Фотография",interview:"Интервью",art:"Искусство",editorial:"От редакции",travel:"Путешествие",memoir:"Воспоминание",letter:"Письмо",sections:"Разделы"},
+ wheel:{"eyebrow":"Случай и литература","title":"Крутите Helezon","copy":"Стихи, рассказы, эссе, прошлые номера… какой из {yazi} текстов выпадет вам сегодня?","spin":"Крутить","stop":"Стоп","again":"Ещё раз","result":"Выпало вам сегодня","today":"Стихотворение дня","past":"Прошлые номера","hint":"Возьмитесь за колесо, крутите, отпустите","drag":"Возьмитесь за колесо, крутите, отпустите","grab":"Держи"},
+ featured:{label:"Главное",cta:"Читать текст"},
+ poetry:{eyebrow:"Из этого номера",title:"Голос поэзии",from:"Из стихотворения",issue:"Номер {sayi}"},
  cats:{eyebrow:"Выбрать по жанру",literature:"Литература",poetry:"Поэзия",stories:"Рассказы",essays:"Эссе",biography:"Биография",translation:"Перевод",art:"Искусство"},
  authors:{title:"Голоса за словами",sub:"Авторы и редакция Helezon",latest:"Последний текст",view:"Смотреть публикации",note:"Полный список авторов — на helezondergisi.com.",all:"Все авторы"},
  roles:{chief:"Главный редактор",editor:"Редактор",managing:"Ответственный секретарь",design:"Визуальный дизайн и соцсети",board:"Редакционный совет",desk:"Редакция",writer:"Автор"},
@@ -1104,6 +1128,8 @@ ru:{
  footer:{brand:"Журнал Helezon",tag:"По дорогам литературы, искусства и идей.",follow:"Подписаться",explore:"Разделы",masthead:"Редакция",contact:"Контакты",rights:"Все права защищены."}
 }
 };
+/* metinlerdeki {sayi} ve {yazi}: son sayının numarası, sitedeki yazı adedi */
+(function doldur(o){ for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace('{sayi}', SON.n).replace('{yazi}', SON.yazi); else doldur(o[k]); } })(I18N);
 const get = (obj, path) => path.split('.').reduce((o,k)=> (o && o[k]!==undefined) ? o[k] : undefined, obj);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
@@ -1137,14 +1163,15 @@ function renderIssue(){
   </article>`;
   const toc = `<div class="toc reveal"><p class="eyebrow">${esc(d.issue.also)}</p><ol>` +
     A.slice(5).map(a => `<li><a href="${a.u}"><span class="tag">${esc(d.cat[a.c])}</span><span class="t">${esc(a.t)}${a.tt ? ' <em style="color:var(--mute);font-size:.7em">· '+esc(current==='tr'?a.tt.tr||'':(a.tt[current]||a.tt.en))+'</em>' : ''}</span><span class="by">${esc(a.a)}</span><i class="arr"></i></a></li>`).join('') +
-    `<li><a href="/sayi/59/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.fullIssue)}</span><span class="by"></span><i class="arr"></i></a></li><li><a href="/yazilar/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.allPieces)}</span><span class="by">778</span><i class="arr"></i></a></li></ol></div>`;
+    `<li><a href="/sayi/${SON.n}/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.fullIssue)}</span><span class="by"></span><i class="arr"></i></a></li><li><a href="/yazilar/"><span class="tag">→</span><span class="t" style="font-style:italic">${esc(d.issue.allPieces)}</span><span class="by">${SON.yazi}</span><i class="arr"></i></a></li></ol></div>`;
+  document.getElementById('issueGrid').classList.toggle('gorselsiz', !A.slice(0, 4).some(a => a.img));
   document.getElementById('issueGrid').innerHTML = cardHTML(A[0],'c1',d) + cardHTML(A[1],'c2',d) + cardHTML(A[2],'c3',d) + cardHTML(A[3],'c4',d) + c5 + toc;
-  document.getElementById('issueLabel').textContent = `${d.issue.no} 59 · ${d.months[8]} 2026`;
+  document.getElementById('issueLabel').textContent = `${d.issue.no} ${SON.n} · ${d.months[SON.m - 1]} ${SON.y}`;
 }
 function initials(n){ const parts = n.replace(/[.·]/g,' ').trim().split(/\s+/).filter(Boolean); return parts.length > 1 ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase() : parts[0].slice(0,2).toUpperCase(); }
 function renderAuthors(){
   const d = I18N[current];
-  document.getElementById('authorsGrid').innerHTML = AUTHORS.map(a => {
+  document.getElementById('authorsGrid').innerHTML = AUTHORS.map(y => { const a = { ...y, p: SON.yazilar[y.s] };
     const mark = a.n.split(/\s+/).slice(-1)[0][0].toUpperCase();
     const piece = a.p ? `<div class="label">${esc(d.authors.latest)}</div><div class="piece">${esc(a.p.t)}</div>` : '';
     return `<figure class="author reveal${a.lead ? ' lead' : ''}${a.p ? '' : ' nopiece'}" tabindex="0">
@@ -1309,7 +1336,7 @@ updateProgress();
   var NS = 'http://www.w3.org/2000/svg';
   var rot = document.getElementById('wheelRot'), wedgesG = document.getElementById('wedges'), labelsG = document.getElementById('wedgeLabels'), pegsG = document.getElementById('pegs'), cur = document.getElementById('wheelCur');
   var hubStop = document.getElementById('hubStop'), res = document.getElementById('wheelResult'), pointer = document.getElementById('pointer');
-  var WEDGES = [ {g:'siir',k:'cats.poetry'},{g:'hikaye',k:'cats.stories'},{y:[2021,2022],t:'2021 · 22'},{g:'deneme',k:'cats.essays'},{g:'biyografi',k:'cats.biography'},{y:[2023],t:'2023'},{g:'ceviri',k:'cats.translation'},{g:'sanat',k:'cats.art'},{y:[2024],t:'2024'},{g:'roportaj',k:'cat.interview'},{g:'makale',k:'cat.article'},{y:[2025],t:'2025'} ];
+  var WEDGES = [ {g:'siir',k:'cats.poetry'},{g:'hikaye',k:'cats.stories'},{y:[2021,2022],t:'2021 · 22'},{g:'deneme',k:'cats.essays'},{g:'biyografi',k:'cats.biography'},{y:[2023],t:'2023'},{g:'ceviri',k:'cats.translation'},{g:'sanat',k:'cats.art'},{y:[2024],t:'2024'},{g:'roportaj',k:'cat.interview'},{g:'makale',k:'cat.article'},{y:[2025,2026],t:'2025 · 26'} ];
   var N = WEDGES.length, STEP = 360 / N, CX = 300, CY = 300, R = 254, r = 66;
   document.getElementById('hubSpiral').setAttribute('d', spiralPath(300, 300, 3.5, 30, 260));
   function pt(rad, a){ var t = (a - 90) * Math.PI / 180; return (CX + rad * Math.cos(t)).toFixed(1) + ' ' + (CY + rad * Math.sin(t)).toFixed(1); }

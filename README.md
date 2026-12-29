@@ -41,7 +41,11 @@ node _build/dogrula.js
 Eski yol (WordPress dışa aktarımı `_build/raw/` ile `node _build/build.js`) hâlâ çalışır ama
 kaynak artık uygulama; yazı, sayı, ses kaydı ve hatıra notları uygulamanın panelinden yönetilir.
 
-Ana sayfadaki "Son Sayı" kartları (`ARTICLES`) ve kapak listesi (`COVERS`) `index.html` içinde elle tutulur.
+Ana sayfa da kendiliğinden yenilenir: `_build/build.js`, `index.html` içindeki işaretli blokları (`son-sayi`,
+`one-cikan`, `siir`), tür/yazı sayaçlarını ve paylaşım görselini son sayıdan yazar; bu bloklar elle düzenlenmez.
+
+`_build/yazar-eslemesi.json`: uygulamada yazarı "Helezon" görünen yazıların gerçek yazarı (slug → ad). Uygulamada
+yazar düzeltilince uygulamanınki geçer.
 
 ## Radyo kayıtları
 

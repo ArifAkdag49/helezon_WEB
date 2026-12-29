@@ -634,4 +634,76 @@ write('data/home.json', JSON.stringify({
   covers: issueList.map(is => ({ n: is.n, y: is.y, m: is.m, img: is.cover, url: is.url })),
   authors: authors.slice(0, 40).map(a => ({ n: a.name, u: a.url, c: a.pieces.length, role: a.role, last: a.pieces[0] ? { t: a.pieces[0].title, u: a.pieces[0].url } : null }))
 }));
+
+/* ---------------- ana sayfa (index.html): son sayı, öne çıkan yazı, şiir, kapaklar, sayaçlar ----------------
+   index.html elle yazılır; yalnız işaretli bloklar (son-sayi, one-cikan, siir) ve sayaçlar burada yenilenir. */
+{
+  const dosya = path.join(ROOT, 'index.html');
+  let html = fs.readFileSync(dosya, 'utf8');
+  const crlf = html.includes('\r\n');
+  html = html.replace(/\r\n/g, '\n');
+  const yerine = (re, fn) => { if (!re.test(html)) throw new Error(`index.html: işaret bulunamadı (${re})`); html = html.replace(re, fn); };
+  const TUR = { siir: 'poetry', 'gorsel-siir': 'poetry', hikaye: 'story', deneme: 'essay', gunluk: 'essay', edebiyat: 'essay', makale: 'article', biyografi: 'biography', roportaj: 'interview', gezi: 'travel', hatira: 'memoir', mektup: 'letter', fotograf: 'photo', ceviri: 'translation', editorden: 'editorial' };
+  const turOf = a => TUR[a.genre] || 'art';
+  const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
+  const dizeler = a => a.content.split(/<\/p>|<br\s*\/?>/i).map(stripTags).filter(Boolean);
+  /* Çeviri şiirde metin özgün dilde başlayabilir: uygulamanın Türkçe özeti kullanılır. Başlığı yineleyen ilk dize atlanır. */
+  const ozet = a => !stripTags(a.content) ? '' : a.isPoem && !a.translation && !a.foreign ? dizeler(a).filter(x => fold(x) !== fold(a.title)).slice(0, 2).join(' / ') : kisalt(a.excerpt, 150);
+
+  /* Kartlar: önce her türden bir yazı (görseli olan öne), sonra kalanlar; metni olmayan görsel eserler listede kalır. */
+  const parcalar = latest.pieces.filter(p => !p.isEditorial);
+  const aday = [...parcalar].filter(ozet).sort((x, y) => !!y.img - !!x.img);
+  const gorulen = new Set(), once = [], sonra = [];
+  aday.forEach(a => { if (gorulen.has(turOf(a))) sonra.push(a); else { gorulen.add(turOf(a)); once.push(a); } });
+  const kart = [...once, ...sonra].slice(0, 5);
+  const sirali = [...kart, ...parcalar.filter(p => !kart.includes(p))];
+  const yazilar = {};
+  authors.forEach(y => { if (y.slug !== 'admin' && y.pieces[0]) yazilar[y.slug] = { t: y.pieces[0].title, u: y.pieces[0].url }; });
+  const kadro = [...html.matchAll(/\bs:'([a-z]+)',r:/g)].map(m => m[1]);
+  const son = { n: latest.n, y: latest.y, m: latest.m, yazi: articles.length, yazilar: Object.fromEntries(kadro.filter(s => yazilar[s]).map(s => [s, yazilar[s]])) };
+  yerine(/\/\* son-sayi:bas \*\/[\s\S]*?\/\* son-sayi:son \*\//, () => `/* son-sayi:bas */
+const SON = ${js(son)};
+const ARTICLES = [
+${sirali.map((a, i) => ' ' + js({ t: a.title, a: a.author, c: turOf(a), u: a.url, img: a.img || undefined, ex: i < 5 ? ozet(a) || undefined : undefined })).join(',\n')}
+];
+const COVERS = [
+${issueList.filter(is => is.cover).map(is => '  ' + js({ n: is.n, y: is.y, m: is.m, img: is.cover, url: is.url })).join(',\n')}
+];
+/* son-sayi:son */`);
+
+  /* Öne çıkan: son sayının ilk uzun düzyazısı (makale/biyografi önce). */
+  const DUZYAZI = ['makale', 'biyografi', 'roportaj', 'deneme', 'gezi', 'hikaye', 'hatira'];
+  const one = DUZYAZI.map(g => parcalar.find(a => a.genre === g && ozet(a))).find(Boolean) || sirali[0];
+  const iki = one.title.match(/^(.{6,}?:)\s+(.+)$/);
+  yerine(/<!-- one-cikan:bas -->[\s\S]*?<!-- one-cikan:son -->/, () => `<!-- one-cikan:bas -->
+    <div>
+      <p class="eyebrow reveal"><i></i><span data-i18n="featured.label">Öne çıkan</span></p>
+      <h2 class="reveal" lang="tr">${iki ? `<span class="kicker">${esc(iki[1])}</span>${esc(iki[2])}` : esc(one.title)}</h2>
+    </div>
+    <div class="featured-desc">
+      <p class="verse reveal" lang="tr">${esc(kisalt(one.excerpt, 200))}</p>
+      <p class="imza reveal">${esc(one.author)} · <span data-i18n="cat.${turOf(one)}">${esc(GENRE_NAME[one.genre] || one.genre)}</span></p>
+      <a class="btn reveal" href="${one.url}" data-i18n="featured.cta">Yazıyı oku</a>
+    </div>
+<!-- one-cikan:son -->`);
+
+  /* Şiirin Sesi: son sayının telif şiirlerinden ilk altı dizesi ekrana sığan ilki; yoksa blok olduğu gibi kalır. */
+  const siir = parcalar.filter(a => a.isPoem && !a.translation && !a.foreign).find(a => { const d = dizeler(a).slice(0, 6); return d.length === 6 && d.every(x => x.length >= 8 && x.length <= 46); });
+  if (siir) yerine(/<!-- siir:bas -->[\s\S]*?<!-- siir:son -->/, () => `<!-- siir:bas -->
+    <div class="verses" id="verses" lang="tr">
+${dizeler(siir).slice(0, 6).map((x, i) => `      <p class="verse-line${i === 1 || i === 3 ? ' b' : ''}">${esc(x)}</p>`).join('\n')}
+    </div>
+    <p class="attribution reveal"><i></i><span><span data-i18n="poetry.from">Şiirden</span> <a href="${siir.url}">${esc(siir.title)}</a> · ${esc(siir.author)} · <span data-i18n="poetry.issue">${latest.n}. Sayı</span></span></p>
+<!-- siir:son -->`);
+
+  /* Sayaçlar ve paylaşım görseli */
+  html = html.replace(/(<a [^>]*href="\/tur\/([a-z-]+)\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<small>)\d+(?=<\/small>)/g, (m, bas, g) => bas + (genres[g] ? genres[g].pieces.length : 0));
+  html = html.replace(/(<a [^>]*href="\/yazilar\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<small>)\d+(?=<\/small>)/g, (m, bas) => bas + articles.length);
+  html = html.replace(/(data-say="sayi">)\d+/g, (m, bas) => bas + latest.n).replace(/(data-say="yazi">)\d+/g, (m, bas) => bas + articles.length);
+  html = html.replace(/(id="issueLabel">)[^<]*/, (m, bas) => `${bas}Sayı ${latest.n} · ${latest.label}`);
+  const kapak = (issueList.find(is => is.cover) || {}).cover;
+  if (kapak) html = html.replace(/(<meta property="og:image" content=")[^"]*/, (m, bas) => bas + esc(kapak));
+  fs.writeFileSync(dosya, crlf ? html.replace(/\n/g, '\r\n') : html);
+  console.log('ana sayfa: sayı', latest.n, '· öne çıkan:', one.title, '· şiir:', siir ? siir.title : '(değişmedi)');
+}
 console.log('pages written:', urls.length + 1);

@@ -42,6 +42,10 @@ const roportaj = new Set(ESLEM.roportaj);
 /* Uygulamadaki gövdenin işaretleme kaybettiği arşiv yazıları (şiirde kıta arası, gömülü video, başlık/alıntı etiketi):
    metin uygulamadakiyle birebir aynıysa eski işaretleme kullanılır; uygulamada metin değişirse uygulamanınki geçer. */
 const ESKI_GOVDE = readJson(path.join(__dirname, 'arsiv-govde.json'), {});
+/* Uygulamanın yazarını bilmediği ("Helezon" imzalı) yazıların gerçek yazarı: helezondergisi.com'daki "Yazarlar"
+   sınıflandırmasından ve metnin başındaki imzadan alındı. Uygulamada yazar düzeltilirse uygulamanınki geçer. */
+const YAZAR = readJson(path.join(__dirname, 'yazar-eslemesi.json'), {});
+const yazarEsle = (e) => (YAZAR[e.slug] && (!e.yazar || e.yazar.ad === 'Helezon') ? { ...e, yazar: { ad: YAZAR[e.slug], unvan: null }, yazarEslendi: true } : e);
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 const metin = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16)))
   .replace(/&([a-z]+);/gi, (m, k) => (ENT[k] !== undefined ? ENT[k] : m)).replace(/[\s ]+/g, ' ').trim();
@@ -67,7 +71,7 @@ function excerptOf(e) {
 }
 
 function toWordPress(site) {
-  const eserler = site.eserler.filter((e) => e.sayi != null);
+  const eserler = site.eserler.filter((e) => e.sayi != null).map(yazarEsle);
   let nextId = 9000000;
   const ids = new Map();
   [...eserler].sort((a, b) => (a.yayin || '').localeCompare(b.yayin || '') || a.slug.localeCompare(b.slug)).forEach((e) => ids.set(e.slug, e.wpId || ++nextId));
@@ -115,7 +119,7 @@ function toWordPress(site) {
   const adres = new Map();
   for (const e of eserler) {
     const eski = eskiYazar.get(e.slug);
-    if (!eski || !e.yazar) continue;
+    if (!eski || !e.yazar || e.yazarEslendi) continue;
     const m = adres.get(e.yazar.ad) || new Map();
     m.set(eski, (m.get(eski) || 0) + 1);
     adres.set(e.yazar.ad, m);
