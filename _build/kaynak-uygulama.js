@@ -120,6 +120,8 @@ function toWordPress(site) {
   for (const e of eserler) {
     const eski = eskiYazar.get(e.slug);
     if (!eski || !e.yazar || e.yazarEslendi) continue;
+    /* "admin" derginin kendi hesabı: oradan gerçek yazarına bağlanan yazı, yazara o adresi taşımaz. */
+    if (eski === 'admin' && e.yazar.ad !== 'Helezon') continue;
     const m = adres.get(e.yazar.ad) || new Map();
     m.set(eski, (m.get(eski) || 0) + 1);
     adres.set(e.yazar.ad, m);
