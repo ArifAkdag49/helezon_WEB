@@ -1,0 +1,132 @@
+/* Helezon Radyo: görseller Blender'da çizildi (_build/radyo/), yazılar ve ibre HTML. Ölçüler gövdeye göre yüzde. */
+.radyo-sec{position:relative;overflow:hidden;color:#f3ead6;background:linear-gradient(180deg,#1c0d0c 0,#2b1413 34%,#241110 62%,#120a07 80%,#0e0806 100%);padding:clamp(56px,9vh,110px) 0 clamp(56px,9vh,100px)}
+.radyo-ic{max-width:1480px;margin-inline:auto;padding-inline:var(--gutter);position:relative}
+.radyo-ust{display:grid;grid-template-columns:auto minmax(0,46ch);justify-content:space-between;align-items:end;gap:18px 60px;position:relative;z-index:2}
+.radyo-ust h2{font-size:clamp(46px,6vw,92px);line-height:.95}
+.radyo-ust p{font-family:var(--serif);font-size:clamp(19px,1.5vw,23px);line-height:1.4;color:#e2d3b8}
+.radyo-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:clamp(30px,4vw,64px);align-items:center;margin-top:clamp(40px,7vh,84px)}
+
+.radyo{--w:16;--h:10.1;position:relative;aspect-ratio:16/10.1;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.radyo .sahne{position:absolute;left:-27.5%;top:-13.86%;width:155%;height:130.7%;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}
+.radyo .sahne img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.radyo .yanik{opacity:0;transition:opacity .9s ease-out}
+.radyo.acik .yanik{opacity:1}
+.radyo .kumas-isik{position:absolute;left:5%;top:7.4%;width:90%;height:36.6%;border-radius:4%/9%;pointer-events:none;opacity:0;background:radial-gradient(42% 90% at 50% 62%,rgba(255,170,74,.34),transparent 72%);transition:opacity .12s linear}
+
+/* kadran */
+.radyo .kadran{position:absolute;left:5%;top:48.02%;width:90%;height:21.78%;border-radius:2%/9%;overflow:hidden;color:#3a1f12;direction:ltr}
+.radyo .kadran::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s;background:radial-gradient(38% 95% at 26% 105%,rgba(255,176,64,.55),transparent 70%),radial-gradient(38% 95% at 66% 105%,rgba(255,176,64,.55),transparent 70%)}
+.radyo.acik .kadran::before{opacity:1}
+.radyo.acik .kadran::before{animation:lamba 7s linear infinite}
+@keyframes lamba{0%,18%,22%,63%,66%,100%{opacity:1}20%{opacity:.86}64.5%{opacity:.9}}
+.radyo .kadran::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(168deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.10) 24%,transparent 25%,transparent 70%,rgba(255,255,255,.07) 100%)}
+.radyo .olcek{position:absolute;left:6%;right:20.5%;top:0;bottom:0}
+.radyo .cizgi{position:absolute;left:0;right:0;top:50%;height:11%;transform:translateY(-50%);background:repeating-linear-gradient(90deg,rgba(58,31,18,.75) 0 1px,transparent 1px calc(2% - .02px)) 0 50%/100% 55% no-repeat,linear-gradient(rgba(58,31,18,.6),rgba(58,31,18,.6)) 0 50%/100% 1px no-repeat}
+.radyo .ist{position:absolute;top:50%;width:0;height:0;color:inherit}
+.radyo .ist b{position:absolute;left:0;transform:translateX(-50%);font:600 clamp(13px,1.28vw,19px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;letter-spacing:.01em;transition:color .3s}
+.radyo .ist i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#3a1f12;opacity:.45}
+.radyo .ist:nth-child(even) b{bottom:.95em}.radyo .ist:nth-child(odd) b{top:.95em}
+.radyo .ist.bos b{opacity:.58;font-weight:500}
+.radyo .ist.dolu i{background:#8a1f2d;opacity:1;box-shadow:0 0 0 2px rgba(138,31,45,.18)}
+.radyo.acik .ist.sec b{color:#7a1522}
+.radyo .ibre{position:absolute;top:3%;bottom:3%;width:3px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(90deg,#5c0f1a,#c0283b 45%,#6e1f2a);box-shadow:3px 2px 3px rgba(40,16,6,.38);pointer-events:none;will-change:left}
+.radyo .kadran input{position:absolute;left:6%;top:0;height:100%;width:73.5%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.radyo .kadran input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:90px}
+.radyo .kadran:has(input:focus-visible){outline:3px solid #ffcf86;outline-offset:3px}
+
+/* sihirli göz: yeşil yelpaze sinyalle açılır kapanır */
+.radyo .goz{position:absolute;left:88.75%;top:58.9%;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .8s .3s;--a:50deg;
+ background:radial-gradient(circle,#06110a 0 23%,transparent 24%),conic-gradient(from 180deg,rgba(6,24,14,.75) 0 var(--a),#5dffa0 calc(var(--a) + 3deg) calc(360deg - var(--a) - 3deg),rgba(6,24,14,.75) calc(360deg - var(--a)));-webkit-mask:radial-gradient(circle,#000 62%,transparent 66%);mask:radial-gradient(circle,#000 62%,transparent 66%);filter:drop-shadow(0 0 5px rgba(80,255,150,.7))}
+.radyo.acik .goz{opacity:.92}
+
+/* düğmeler: 40 kare, her karede ışık doğru; kare arası küçük dönüş CSS ile */
+.radyo .dugme{position:absolute;top:81.39%;width:13.75%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:grab;touch-action:none;outline-offset:2px}
+.radyo .dugme:active{cursor:grabbing}
+.radyo .dugme.ses{left:12.5%}.radyo .dugme.ayar{left:87.5%}
+.radyo .dugme span{position:absolute;inset:0;background:url(/assets/radyo/dugme.webp) 0 0/800% 500%;pointer-events:none}
+.radyo .dugme:focus-visible,.radyo .tus:focus-visible{outline:3px solid #ffcf86}
+.radyo .etiket{position:absolute;top:89.8%;transform:translateX(-50%);font:500 clamp(10px,.78vw,12px)/1 var(--sans);color:#dcb878;pointer-events:none;white-space:nowrap}
+.radyo .etiket.s{left:12.5%}.radyo .etiket.a{left:87.5%}
+
+/* fildişi tuşlar */
+.radyo .tus{position:absolute;top:74.26%;height:14.85%;width:11.46%;display:grid;place-items:center;color:#4a2a1a}
+.radyo .tus::before{content:"";position:absolute;inset:0;background:url(/assets/radyo/masa-tus.webp) var(--p) 0/300% 100%;opacity:0}
+.radyo .tus.bas::before,.radyo .tus:active::before{opacity:1}
+.radyo .tus svg{position:relative;width:min(38%,26px);aspect-ratio:1;fill:currentColor;opacity:.86}
+.radyo .tus.bas svg,.radyo .tus:active svg{transform:translateY(2px);opacity:1;color:#6e1f2a}
+.radyo .tus:nth-of-type(1){left:32.81%;--p:0}.radyo .tus:nth-of-type(2){left:44.27%;--p:50%}.radyo .tus:nth-of-type(3){left:55.73%;--p:100%}
+
+/* program kâğıdı */
+.program{position:relative;background:#f3ead6;color:#2b1d15;padding:26px 26px 22px;box-shadow:0 30px 50px -24px rgba(0,0,0,.75);min-height:380px;display:flex;flex-direction:column}
+.program h3{font-size:clamp(28px,2.2vw,36px);font-weight:500;line-height:1.05}
+.program .durum{margin-top:8px;font-size:15px;line-height:1.5;color:#5a4334}
+.program ul{margin-top:16px;border-top:1px solid rgba(63,42,31,.28)}
+.program li{border-bottom:1px solid rgba(63,42,31,.18)}
+.program li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;padding:11px 0;align-items:baseline;transition:color .2s}
+.program li button:hover{color:#8a1f2d}
+.program li b{font:500 20px/1.15 var(--serif)}
+.program li span{font-size:13.5px;color:#6d5544;grid-column:1}
+.program li small{grid-column:2;grid-row:1;font-size:13px;color:#6d5544;font-variant-numeric:tabular-nums}
+.program li.cal b{color:#8a1f2d}
+.program .sar{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:13px;color:#5a4334;font-variant-numeric:tabular-nums;direction:ltr}
+.program .sar input{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:linear-gradient(#8a1f2d,#8a1f2d) 0 50%/var(--y,0%) 3px no-repeat,linear-gradient(rgba(63,42,31,.25),rgba(63,42,31,.25)) 0 50%/100% 3px no-repeat;cursor:pointer}
+.program .sar input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#8a1f2d}
+.program .sar input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#8a1f2d}
+.program .alt{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between}
+.program .git{font-weight:500;font-size:15px;color:#8a1f2d;border-bottom:1px solid currentColor;padding:4px 0}
+.program .not{font-size:12.5px;line-height:1.45;color:#6d5544;flex-basis:100%}
+html[dir="rtl"] .program li small{grid-column:2}
+
+/* insan sesleri (YouTube) */
+.insan{margin-top:clamp(48px,8vh,90px);position:relative;z-index:2}
+.insan h3{font-size:clamp(26px,2.4vw,38px)}
+.insan>p{margin-top:6px;color:#d6c5a8;font-size:16px;max-width:60ch}
+.insan ul{margin-top:22px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(210px,19vw,270px);gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#8b6a3f transparent;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+.insan li{scroll-snap-align:start}
+.insan button{display:block;width:100%;text-align:start}
+.insan .kare{position:relative;display:block;aspect-ratio:16/9;background:#0b0605;overflow:hidden}
+.insan .kare img,.insan .kare iframe{width:100%;height:100%;object-fit:cover;border:0;transition:transform .8s var(--ease)}
+.insan button:hover .kare img{transform:scale(1.04)}
+.insan .kare svg{position:absolute;inset:0;margin:auto;width:46px;height:46px;fill:#f3ead6;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.insan b{display:block;margin-top:12px;font:500 20px/1.15 var(--serif);color:#f3ead6}
+.insan span.kim{display:block;margin-top:3px;font-size:13.5px;color:#d0bd9d}
+
+/* sayfada gezerken çalan küçük şerit */
+.mini{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:46;display:flex;align-items:center;gap:6px;max-width:min(440px,calc(100vw - 108px));background:#2b1712;color:#f3ead6;border:1px solid #a97c43;box-shadow:0 16px 34px -14px rgba(0,0,0,.7);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}
+.mini.gor{transform:translate(-50%,0);visibility:visible}
+.mini button{padding:10px 14px;min-height:46px}
+.mini .ad{font:500 17px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-inline-end:16px}
+.mini svg{width:16px;height:16px;fill:#e8c07c;display:block}
+
+@media (max-width:1100px){
+ .radyo-grid{grid-template-columns:1fr;gap:40px}
+ .radyo{width:min(100%,820px);margin-inline:auto}
+ .radyo .ist b{font-size:clamp(14px,1.9vw,18px)}
+ .program{min-height:0;width:min(100%,820px);margin-inline:auto}
+}
+@media (max-width:700px){
+ .radyo-sec{background:linear-gradient(180deg,#1c0d0c 0,#2e1614 16%,#2a1412 34%,#120a07 46%,#0e0806 100%)}
+ .radyo-ust{grid-template-columns:1fr}
+ .radyo-grid{margin-top:34px}
+ .radyo{aspect-ratio:9.6/13;width:calc(100vw/1.125);margin-inline:calc((100vw/1.125 - 100%)/-2)}
+ .radyo .sahne{left:-6.25%;top:-5.4%;width:112.5%;height:113.85%;-webkit-mask:linear-gradient(180deg,transparent,#000 5%,#000 93%,transparent);mask:linear-gradient(180deg,transparent,#000 5%,#000 93%,transparent)}
+ .radyo .kumas-isik{left:8%;top:6%;width:84%;height:43%;border-radius:46% 46% 4% 4%}
+ .radyo .kadran{left:6.77%;top:53.46%;width:86.46%;height:20.77%;border-radius:3%/9%}
+ .radyo .olcek{left:9%;right:13%}.radyo .kadran input{left:9%;width:78%}
+ .radyo .cizgi{top:86%;height:12%}.radyo .ist{top:86%}
+ .radyo .ist b{font-size:clamp(14px,4vw,17px)}
+ .radyo .ist:nth-child(n) b{top:auto;bottom:.75em}.radyo .ist:nth-child(3n+2) b{bottom:2em}.radyo .ist:nth-child(3n) b{bottom:3.25em}
+ .radyo .ist:nth-child(3n+2)::before,.radyo .ist:nth-child(3n)::before{content:"";position:absolute;left:0;bottom:6px;width:1px;height:calc(clamp(14px,4vw,17px)*1.8);background:rgba(58,31,18,.28)}
+ .radyo .ist:nth-child(3n)::before{height:calc(clamp(14px,4vw,17px)*3)}
+ .radyo .ist b{background:none}
+ .radyo .goz{left:50%;top:41.9%;width:9.4%}
+ .radyo .dugme{top:84.6%;width:22.9%}.radyo .dugme.ses{left:18.54%}.radyo .dugme.ayar{left:81.46%}
+ .radyo .etiket{top:93.2%;font-size:12px}.radyo .etiket.s{left:18.54%}.radyo .etiket.a{left:81.46%}
+ .radyo .tus{top:78.46%;height:12.31%;width:12.3%}.radyo .tus::before{background-image:url(/assets/radyo/kule-tus.webp)}
+ .radyo .tus:nth-of-type(1){left:31.56%}.radyo .tus:nth-of-type(2){left:43.85%}.radyo .tus:nth-of-type(3){left:56.15%}
+ .radyo .tus svg{width:20px}
+ .program{padding:22px 20px 18px}
+ .insan ul{grid-auto-columns:70vw}
+}
+@media (prefers-reduced-motion:reduce){.radyo .kadran::before{animation:none!important}.radyo .yanik,.radyo .goz,.mini{transition:none}}
+.radyo:not(.yakin) .dugme span{background-image:none} /* görsel, bölüme yaklaşınca iner (radyo.js) */
