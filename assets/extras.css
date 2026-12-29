@@ -7,7 +7,7 @@ html.lamp body{background:var(--warm);color:var(--ink)}
 html.lamp img{filter:brightness(.86) sepia(.15)}
 html.lamp .nav.solid{background:rgba(26,21,17,.92);color:var(--ink)}
 html.lamp .lang-menu{background:#211b16;color:var(--ink)}
-html.lamp .card.c5,html.lamp .news,html.lamp .footer,html.lamp .cats,html.lamp .today,html.lamp .cover.typo,html.lamp .author.lead{background:#0e0b09}
+html.lamp .card.c5,html.lamp .news,html.lamp .footer,html.lamp .cats,html.lamp .cover.typo,html.lamp .author.lead{background:#0e0b09}
 html.lamp .author{background:#241d17}html.lamp .author:nth-child(3n+2){background:#2a221b}html.lamp .author:nth-child(3n){background:#1f1914}
 html.lamp .wheel-sec{background:#241c15}html.lamp .wheel-sec::before{opacity:.18}
 html.lamp .strip,html.lamp .issue,html.lamp .manifesto{background:var(--ivory)}

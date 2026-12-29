@@ -54,6 +54,7 @@ yazar düzeltilince uygulamanınki geçer.
 Radyoda yalnız ElevenLabs'teki iki sesimiz (`el-kadin`, `el-erkek`) ve gerçek insan okumaları çalar.
 Kayıt uygulamada üretilir, panelde onaylanır; sonraki aktarımda `assets/audio/radio.json`'a kendiliğinden girer.
 Eleme `_build/kaynak-uygulama.js` içindeki `radyoyaUygun()` işlevindedir: eski ücretsiz sesleri dışarıda bırakır.
+Radyoda istenmeyen eser `RADYO_DISI` listesine yazılır; kaydı yalnız kendi sayfasında çalar.
 Uygulama aktarımı kayıtta `ses` alanını verirse yalnız `el-` ile başlayanlar alınır. Kaydı olmayan yazı radyoda
 görünmez; hiç kaydı olmayan tür kadranda soluk durur ve "henüz yayında değil" der.
 
@@ -61,6 +62,7 @@ Radyonun görselleri Blender ile üretilir (yalnız görünümü değiştirmek i
 
 ```bash
 blender -b -P _build/radyo/radyo.py -- masa cikti   # ikinci tur: kule (telefon)
+blender -b -P _build/radyo/cark.py -- cikti          # ana sayfadaki çark (yazıları index.html'de, 7 dil)
 python _build/radyo/paketle.py cikti                # assets/radyo/ içine webp yazar
 ```
 

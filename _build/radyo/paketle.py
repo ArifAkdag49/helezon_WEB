@@ -1,4 +1,4 @@
-"""radyo.py çıktılarını assets/radyo/ altına WebP olarak koyar:  python _build/radyo/paketle.py <cikti-klasoru>"""
+"""radyo.py ve cark.py çıktılarını assets/radyo/ altına WebP olarak koyar:  python _build/radyo/paketle.py <cikti-klasoru>"""
 import sys, os
 from PIL import Image
 K = sys.argv[1]; H = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'radyo'); os.makedirs(H, exist_ok=True)
@@ -14,3 +14,5 @@ if os.path.exists(os.path.join(K, 'dugme-39.png')):
     g = ac('dugme-00').width; S = Image.new('RGBA', (g * 8, g * 5))
     for i in range(40): S.paste(ac('dugme-%02d' % i).convert('RGBA'), (i % 8 * g, i // 8 * g))
     yaz(S, 'dugme', 84)
+for ad, q in (('disk', 80), ('govde', 82), ('gobek', 86), ('ibre', 88)):
+    if os.path.exists(os.path.join(K, f'cark-{ad}.png')): yaz(ac(f'cark-{ad}').convert('RGBA'), f'cark-{ad}', q)
