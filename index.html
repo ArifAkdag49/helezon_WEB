@@ -172,6 +172,7 @@ html[dir="rtl"] .behind-figure figcaption{letter-spacing:0}
 .card{position:relative;display:flex;flex-direction:column;gap:18px}
 .card .frame{width:100%;aspect-ratio:3/4}
 .card .frame img{transform:scale(1.02);object-position:90% 50%;transition:transform 1.4s var(--ease)}
+/* Uygulamada seçilen görsellerde çizim ve alıntı soldadır; WordPress görsellerinde konu sağda. */.card .frame img[src*="/api/kapak/"]{object-position:10% 50%}
 .card:hover .frame img{transform:scale(1.08)}
 .card h3{font-size:clamp(24px,2.2vw,36px);line-height:1.1;transition:transform .8s var(--ease)}
 .card:hover h3{transform:translateX(6px)}
