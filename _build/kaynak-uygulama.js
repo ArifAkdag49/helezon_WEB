@@ -7,11 +7,13 @@
    Env:  HELEZON_API  (varsayılan https://helezon.arxdigitalsevice.com)
 
    Yazdıkları: _build/raw-uygulama/{all-posts,categories,users,issues}.json (git dışı, build.js girdisi),
-   assets/audio/radio.json, assets/audio/youtube.json, data/hatira.json, data/dize.json. Sonra build.js çalışır.
+   assets/audio/radio.json, assets/audio/youtube.json, data/hatira.json, data/dize.json, assets/kapak/* (uygulamadaki
+   kapakların kopyası). Sonra build.js çalışır.
 
 */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'raw-uygulama');
 const API = (process.env.HELEZON_API || 'https://helezon.arxdigitalsevice.com').replace(/\/$/, '');
@@ -220,6 +222,64 @@ async function download() {
   }
 }
 
+/* Uygulamadaki kapaklar siteye kopyalanır (assets/kapak/<ad>-<içerik özeti>.jpg) ve sayfalar kopyayı gösterir. Uygulamada
+   kapak yenilenince eski adresi siliniyor (404); doğrudan bağlanan yayındaki site o an kırık görselle kalıyordu.
+   Silinmiş kapak (404/410) kapaksız geçer; başka hatada iş durur, site eski hâliyle kalır. */
+const KAPAK_DIZIN = 'assets/kapak';
+const UZANTI = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/gif': 'gif' };
+async function kapagiIndir(url) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'helezon-web-build/1.0' }, signal: AbortSignal.timeout(30000) });
+      if (res.status === 404 || res.status === 410) return null;
+      const uz = UZANTI[(res.headers.get('content-type') || '').split(';')[0]];
+      if (!res.ok || !uz) throw new Error(`${res.status} ${res.headers.get('content-type')}`);
+      const veri = Buffer.from(await res.arrayBuffer());
+      if (!veri.length) throw new Error('boş dosya');
+      const ad = path.basename(new URL(url).pathname).replace(/\.\w+$/, '').replace(/[^\w-]/g, '');
+      return { ad: `${ad}-${crypto.createHash('sha1').update(veri).digest('hex').slice(0, 8)}.${uz}`, veri };
+    } catch (e) {
+      if (i === 3) throw new Error(`Kapak indirilemedi (${url}): ${e.message}`);
+      await new Promise((r) => setTimeout(r, 2000 * i));
+    }
+  }
+}
+async function kapaklariKopyala(site) {
+  const uygulamadan = (u) => u && u.startsWith(`${API}/`);
+  const kayitlar = [...site.eserler, ...site.sayilar].filter((x) => uygulamadan(x.kapak));
+  /* Yazının metnine konmuş kapaklar da (görsel sanat eserleri) aynı adresten gelir. */
+  const METINDE = /https?:\/\/[^"'\s<>]+\/(?:api\/)?kapak\/[\w.-]+/g;
+  const metindeki = (e) => (String(e.govdeHtml || '').match(METINDE) || []).filter(uygulamadan);
+  const adresler = [...new Set([...kayitlar.map((x) => x.kapak), ...site.eserler.flatMap(metindeki)])];
+  const yerel = new Map();
+  for (let i = 0; i < adresler.length; i += 4) {
+    const grup = adresler.slice(i, i + 4);
+    (await Promise.all(grup.map(kapagiIndir))).forEach((k, j) => yerel.set(grup[j], k));
+  }
+  const dizin = path.join(ROOT, KAPAK_DIZIN);
+  fs.mkdirSync(dizin, { recursive: true });
+  const kalan = new Set();
+  for (const k of yerel.values()) {
+    if (!k) continue;
+    kalan.add(k.ad);
+    if (!fs.existsSync(path.join(dizin, k.ad))) fs.writeFileSync(path.join(dizin, k.ad), k.veri);
+  }
+  fs.readdirSync(dizin).filter((f) => !kalan.has(f)).forEach((f) => fs.unlinkSync(path.join(dizin, f)));
+  for (const x of kayitlar) {
+    const k = yerel.get(x.kapak);
+    if (!k) console.warn(`uyarı: kapak uygulamada yok, kapaksız geçildi: ${x.slug || x.no} (${x.kapak})`);
+    x.kapak = k ? `/${KAPAK_DIZIN}/${k.ad}` : null;
+  }
+  for (const e of site.eserler) {
+    for (const u of new Set(metindeki(e))) {
+      const k = yerel.get(u);
+      if (k) e.govdeHtml = e.govdeHtml.split(u).join(`/${KAPAK_DIZIN}/${k.ad}`);
+      else e.govdeHtml = e.govdeHtml.replace(/<img\b[^>]*>/gi, (img) => (img.includes(u) ? '' : img));
+    }
+  }
+  console.log(`kapak: ${kalan.size} görsel siteye kopyalandı`);
+}
+
 async function main() {
   const file = opt('--dosya');
   const site = file ? readJson(path.resolve(file), null) : await download();
@@ -228,6 +288,7 @@ async function main() {
   /* Bozuk/boş bir yanıt siteyi silmesin: bilinen arşivin çok altında eser varsa dur. */
   if (site.eserler.length < 500) throw new Error(`Dışa aktarımda yalnız ${site.eserler.length} eser var; site üretilmedi.`);
 
+  await kapaklariKopyala(site);
   const { posts, issues, users, yonlendir } = toWordPress(site);
   fs.mkdirSync(OUT, { recursive: true });
   writeJson(path.join(OUT, 'all-posts.json'), posts);

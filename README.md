@@ -21,6 +21,7 @@ sayı sayfaları. Uygulama `/api/disa/site` adresinden herkese açık bir dışa
 | `assets/extras.css`, `assets/extras.js` | Nostaljik eklentiler: gaz lambası, ayraç, çay molası, atmosfer, yazının ses kaydı, lügat, alıntı kartı, mektup, takvim yaprağı, fiş kataloğu, sahaf rafı, zaman helezonu, tefrika, hatıra defteri |
 | `assets/radyo.css`, `assets/radyo.js`, `assets/radyo/` | Ana sayfadaki radyo: kadran, düğmeler, program kartı, küçük oynatıcı ve görselleri |
 | `assets/audio/` | `radio.json` ve `youtube.json` (üretilir). Klasördeki mp3'ler eski ücretsiz seslerdir, sitede çalınmaz |
+| `assets/kapak/` | Uygulamadaki kapakların kopyası (üretilir). Uygulamada kapak yenilenince eski adresi silinir; sayfalar bu yüzden kopyayı gösterir |
 | `docs/tasarim-analizi.md` | Tasarım kararları ve dayandığı site incelemesi |
 | `yazi/`, `yazar/`, `tur/`, `sayi/`, `arsiv/`, `yazilar/`, `yazarlar/`, `duyduk/`, `uygulama/`, `hatira-defteri/`, `ayraclar/` | Üretilen sayfalar (elle düzenleme; `_build/build.js` yeniden yazar). Tefrika gizli (`TEFRIKA_ACIK`, `/tefrika/` ana sayfaya yönlenir) |
 | `data/` | `pieces.json` (arama ve radyo için yazı dizini), `issues.json`, `hatira.json` (onaylı hatıra defteri notları), `dize.json` (uygulamanın günün dizesi; takvim yaprağı) |
