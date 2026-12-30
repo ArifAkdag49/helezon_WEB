@@ -73,6 +73,16 @@ for (const f of hepsi.filter((f) => f.endsWith('.html'))) {
   for (const url of eksik) hatalar.push(`${goreli(f)}: bulunamayan bağlantı → ${url}`);
 }
 
+// 3. Kapaklar: betik ve JSON içindekiler dahil hepsi sitedeki bir dosya olmalı. Uygulamadaki
+//    kapak adresi yenilenince silinir; ona bağlanan sayfa yayında kırık görselle kalır.
+for (const f of hepsi.filter((f) => /\.(html|json)$/.test(f))) {
+  const icerik = fs.readFileSync(f, 'utf8');
+  if (/arxdigitalsevice\.com\/(?:api\/)?kapak\//.test(icerik)) hatalar.push(`${goreli(f)}: kapak uygulamadan çağrılıyor (siteye kopyalanmamış)`);
+  for (const k of new Set(icerik.match(/\/assets\/kapak\/[\w.-]+/g) || [])) {
+    if (!fs.existsSync(path.join(KOK, k))) hatalar.push(`${goreli(f)}: bulunamayan kapak → ${k}`);
+  }
+}
+
 console.log(`${jsonSayisi} JSON, ${sayfaSayisi} sayfa, ${baglantiSayisi} yerel bağlantı denetlendi.`);
 if (hatalar.length) {
   const goster = hatalar.slice(0, 200);

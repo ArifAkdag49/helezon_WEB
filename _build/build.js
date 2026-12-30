@@ -19,6 +19,8 @@ const SITE_NAME = 'Helezon Dergisi';
 const APP = 'https://helezon.arxdigitalsevice.com';
 /* Tefrika okura gizli (uygulamada da: TEFRIKA_ACIK). Açmak için true; sayfa ve menü bağlantısı geri gelir. */
 const TEFRIKA_ACIK = false;
+/* Paylaşım ve arama verisi tam adres ister; siteye kopyalanan kapaklar (/assets/kapak/…) kök göreli gelir. */
+const tamAdres = u => u && u.startsWith('/') ? SITE + u : u;
 const PUBLISHER = { '@type': 'Organization', name: SITE_NAME, url: ORIGIN };
 const PERIODICAL = { '@type': 'Periodical', name: SITE_NAME, issn: '2995-0953', url: ORIGIN };
 
@@ -307,7 +309,7 @@ function page({ title, desc, body, canonical, image, bodyClass = '', extraHead =
 <meta property="og:description" content="${esc(d)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${SITE}${canonical}">
-${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+${image ? `<meta property="og:image" content="${esc(tamAdres(image))}">` : ''}
 ${published ? `<meta property="article:published_time" content="${esc(published)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#0e0d0b">
@@ -406,7 +408,7 @@ ${a.content}
   const published = isoUtc(a.date);
   const ld = { '@context':'https://schema.org', '@type':'Article', headline: a.title, genre: a.genres.map(g => GENRE_NAME[g] || g), inLanguage: 'tr',
     author: a.author === 'Helezon' ? PUBLISHER : { '@type':'Person', name: a.author, url: SITE + a.authorUrl },
-    datePublished: published, image: a.img || undefined, publisher: PUBLISHER,
+    datePublished: published, image: tamAdres(a.img) || undefined, publisher: PUBLISHER,
     isPartOf: { '@type':'PublicationIssue', issueNumber: String(a.n), name: `${SITE_NAME} Sayı ${a.n} · ${is.label}`, url: SITE + is.url, isPartOf: PERIODICAL },
     url: SITE + a.url, mainEntityOfPage: SITE + a.url };
   write(`yazi/${a.slug}/index.html`, page({ title: `${a.title} — ${a.author}`, desc, body, canonical: a.url, image: a.img, bodyClass: 'page-art', ogType: 'article', published, extraHead: jsonLd(ld) }));
@@ -479,7 +481,7 @@ ${kartlar(lead)}
 </section>`;
   const imzalar = [...new Set(is.pieces.filter(p => !p.isEditorial && p.author !== 'Helezon').map(p => p.author))];
   const ld = { '@context':'https://schema.org', '@type':'PublicationIssue', issueNumber: String(is.n), name: `${SITE_NAME} Sayı ${is.n} · ${is.label}`, url: SITE + is.url, inLanguage: 'tr',
-    datePublished: is.pieces.map(p => p.date).sort()[0].slice(0,10), image: is.cover || undefined, isPartOf: PERIODICAL, publisher: PUBLISHER,
+    datePublished: is.pieces.map(p => p.date).sort()[0].slice(0,10), image: tamAdres(is.cover) || undefined, isPartOf: PERIODICAL, publisher: PUBLISHER,
     hasPart: is.pieces.map(p => ({ '@type':'Article', headline: p.title, url: SITE + p.url })) };
   write(`sayi/${is.n}/index.html`, page({ title: `Sayı ${is.n} · ${is.label}`, desc: `${SITE_NAME} ${is.n}. sayı, ${is.label}: ${is.pieces.length} yazı.${imzalar.length ? ' ' + imzalar.slice(0, 6).join(', ') + (imzalar.length > 6 ? ' ve diğerleri.' : '.') : ''}`, body, canonical: is.url, image: is.cover, bodyClass: 'page-issue', extraHead: jsonLd(ld) }));
   urls.push({ loc: is.url });
@@ -727,7 +729,7 @@ ${dizeler(siir).slice(0, 6).map((x, i) => `      <p class="verse-line${i === 1 |
   html = html.replace(/(<h2 class="reveal" data-i18n="poetry\.issue">)[^<]*/, (m, bas) => `${bas}${latest.n}. Sayı`).replace(/(id="issueLabel">)[^<]*/, (m, bas) => bas + latest.label);
   html = html.replace(/(id="issue(?:Cover|Link)" href=")[^"]*/g, (m, bas) => bas + latest.url);
   const kapak = (issueList.find(is => is.cover) || {}).cover;
-  if (kapak) html = html.replace(/(<meta property="og:image" content=")[^"]*/, (m, bas) => bas + esc(kapak));
+  if (kapak) html = html.replace(/(<meta property="og:image" content=")[^"]*/, (m, bas) => bas + esc(tamAdres(kapak)));
   fs.writeFileSync(dosya, crlf ? html.replace(/\n/g, '\r\n') : html);
   console.log('ana sayfa: sayı', latest.n, '· öne çıkan:', one.title, '· şiir:', siir ? siir.title : '(değişmedi)');
 }
