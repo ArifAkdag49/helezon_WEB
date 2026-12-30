@@ -4,7 +4,7 @@
 .radyo-ust{display:grid;grid-template-columns:auto minmax(0,46ch);justify-content:space-between;align-items:end;gap:18px 60px;position:relative;z-index:2}
 .radyo-ust h2{font-size:clamp(46px,6vw,92px);line-height:.95}
 .radyo-ust p{font-family:var(--serif);font-size:clamp(19px,1.5vw,23px);line-height:1.4;color:#e2d3b8}
-.radyo-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:clamp(30px,4vw,64px);align-items:center;margin-top:clamp(40px,7vh,84px)}
+.radyo-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);grid-template-rows:minmax(460px,auto);gap:clamp(30px,4vw,64px);align-items:center;margin-top:clamp(40px,7vh,84px)}
 
 .radyo{--w:16;--h:10.1;position:relative;aspect-ratio:16/10.1;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .radyo .sahne{position:absolute;left:-27.5%;top:-13.86%;width:155%;height:130.7%;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}
@@ -56,11 +56,13 @@
 .radyo .tus.bas svg,.radyo .tus:active svg{transform:translateY(2px);opacity:1;color:#6e1f2a}
 .radyo .tus:nth-of-type(1){left:32.81%;--p:0}.radyo .tus:nth-of-type(2){left:44.27%;--p:50%}.radyo .tus:nth-of-type(3){left:55.73%;--p:100%}
 
-/* program kâğıdı */
-.program{position:relative;background:#f3ead6;color:#2b1d15;padding:26px 26px 22px;box-shadow:0 30px 50px -24px rgba(0,0,0,.75);min-height:380px;display:flex;flex-direction:column}
+/* program kâğıdı: boyu sabittir, uzun liste kâğıdın içinde kayar. İçeriğe göre uzayıp kısalırsa kadran çevrilirken
+   ortalanan radyo ve altındaki sayfa yukarı aşağı zıplar. */
+.program{position:relative;background:#f3ead6;color:#2b1d15;padding:26px 26px 22px;box-shadow:0 30px 50px -24px rgba(0,0,0,.75);height:0;min-height:100%;align-self:stretch;display:flex;flex-direction:column}
+.program>*{flex:none}
 .program h3{font-size:clamp(28px,2.2vw,36px);font-weight:500;line-height:1.05}
 .program .durum{margin-top:8px;font-size:15px;line-height:1.5;color:#5a4334}
-.program ul{margin-top:16px;border-top:1px solid rgba(63,42,31,.28)}
+.program ul{margin-top:16px;border-top:1px solid rgba(63,42,31,.28);flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(63,42,31,.4) transparent}
 .program li{border-bottom:1px solid rgba(63,42,31,.18)}
 .program li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;padding:11px 0;align-items:baseline;transition:color .2s}
 .program li button:hover{color:#8a1f2d}
@@ -99,10 +101,10 @@ html[dir="rtl"] .program li small{grid-column:2}
 .mini svg{width:16px;height:16px;fill:#e8c07c;display:block}
 
 @media (max-width:1100px){
- .radyo-grid{grid-template-columns:1fr;gap:40px}
+ .radyo-grid{grid-template-columns:1fr;grid-template-rows:none;gap:40px}
  .radyo{width:min(100%,820px);margin-inline:auto}
  .radyo .ist b{font-size:clamp(14px,1.9vw,18px)}
- .program{min-height:0;width:min(100%,820px);margin-inline:auto}
+ .program{height:460px;min-height:0;width:min(100%,820px);margin-inline:auto}
 }
 @media (max-width:700px){
  .radyo-sec{background:linear-gradient(180deg,#1c0d0c 0,#2e1614 16%,#2a1412 34%,#120a07 46%,#0e0806 100%)}

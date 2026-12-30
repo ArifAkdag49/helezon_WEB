@@ -79,7 +79,9 @@ function istAdim(y){ var i = (hedef >= 0 ? hedef : enYakin(deger).i) + y; if (i 
 function sure(s){ s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function adet(n){ return T(n === 1 ? 'n1' : 'n', { n: n }); }
 function satir(i){ var r = KAYIT[i]; return '<li' + (i === kayit ? ' class="cal"' : '') + '><button type="button" data-k="' + i + '"' + (i === kayit ? ' aria-current="true"' : '') + '><b lang="tr">' + esc(r.t) + '</b><small>' + sure(r.dur) + '</small><span>' + esc(r.a) + (r.insan && r.r ? ', ' + esc(T('by', { r: r.r })) : '') + '</span></button></li>'; }
-var onceki = '';
+var onceki = '', oncekiHal = '';
+/* Liste kâğıdın içinde kayar: yeniden yazılınca yerini korur, çalan satır görünür kalır. */
+function listeyiTut(u, top){ if (!u) return; u.setAttribute('data-lenis-prevent', ''); u.scrollTop = top; var c = $('.cal', u); if (!c) return; var a = c.getBoundingClientRect(), k = u.getBoundingClientRect(); if (a.top < k.top) u.scrollTop -= k.top - a.top; else if (a.bottom > k.bottom) u.scrollTop += a.bottom - k.bottom; }
 function yaz(){
   var h = '', bas = function(b, d){ return '<h3>' + b + '</h3><p class="durum" role="status">' + d + '</p>'; };
   if (!KAYIT.length) h = bas(T('none'), T('noneText'));
@@ -92,7 +94,7 @@ function yaz(){
     h = '<h3>' + esc(tur(s.g, s.ad)) + '</h3><p class="durum" role="status">' + (hata ? T('err') : adet(s.k.length)) + '</p><ul>' + l.map(satir).join('') + '</ul>' + (l.length < s.k.length ? '<p><button type="button" class="git" data-tum="1">' + T('all', { n: s.k.length }) + '</button></p>' : '') +
       (r ? '<div class="sar"><span class="g">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="' + T('seek') + '"><span class="t">' + sure(r.dur) + '</span></div><div class="alt">' + (r.u ? '<a class="git" href="' + esc(r.u) + '">' + T(r.u.indexOf('/sayi/') === 0 ? 'issue' : 'read') + '</a>' : '') + '<p class="not">' + (r.insan ? '' : T('note')) + '</p></div>' : '');
   }
-  if (h !== onceki){ var od = document.activeElement && kart.contains(document.activeElement) ? document.activeElement.dataset : null, sec = od && (od.k ? '[data-k="' + od.k + '"]' : null); kart.innerHTML = onceki = h; if (sec && $(sec, kart)) $(sec, kart).focus({ preventScroll: true }); }
+  if (h !== onceki){ var od = document.activeElement && kart.contains(document.activeElement) ? document.activeElement.dataset : null, sec = od && (od.k ? '[data-k="' + od.k + '"]' : null); var u = $('ul', kart), top = u ? u.scrollTop : 0, hal = acik + '|' + ist + '|' + tumu; kart.innerHTML = onceki = h; listeyiTut($('ul', kart), hal === oncekiHal ? top : 0); oncekiHal = hal; if (sec && $(sec, kart)) $(sec, kart).focus({ preventScroll: true }); }
   ilerle(); durum();
 }
 function ilerle(){ var i = $('.sar input', kart); if (!i || kayit < 0) return; var d = isFinite(au.duration) && au.duration || KAYIT[kayit].dur || 0, o = d ? au.currentTime / d : 0; if (!i._sur) i.value = o * 1000; i.style.setProperty('--y', o * 100 + '%'); i.setAttribute('aria-valuetext', sure(au.currentTime) + ' / ' + sure(d)); $('.sar .g', kart).textContent = sure(au.currentTime); $('.sar .t', kart).textContent = sure(d); }
